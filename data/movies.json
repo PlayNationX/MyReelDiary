@@ -5483,5 +5483,88 @@
         ],
         "createdAt": 1798318744813,
         "updatedAt": 1798318744813
+    },
+    "m_my6egg5z_31b84b": {
+        "title": "Chhichhore",
+        "year": 2019,
+        "director": "Nitesh Tiwari",
+        "genre": [
+            "Romance",
+            "Comedy",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/56snL7jpuKS80WBSXJCg59XdvM3.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/32RgjX5oniUvL9UpU8TiYlmaydC.jpg",
+        "myRating": 9.0,
+        "watchDate": "2026-12-28",
+        "imdbID": "tt9052870",
+        "imdbRating": "8.3",
+        "rtRating": "58%",
+        "runtime": 146,
+        "language": "Hindi",
+        "country": "India",
+        "industry": "Bollywood",
+        "trailerKey": "-KKlF-VxOfo",
+        "tmdbId": 596650,
+        "cast": [
+            {
+                "id": 1192902,
+                "name": "Sushant Singh Rajput",
+                "profile": "https://image.tmdb.org/t/p/w342/j5cjz4SlZYlhrIFZkmCREvG3wSm.jpg"
+            },
+            {
+                "id": 130991,
+                "name": "Shraddha Kapoor",
+                "profile": "https://image.tmdb.org/t/p/w342/dYLAJJjY7ViPlvXimkKjq64abE1.jpg"
+            },
+            {
+                "id": 1714229,
+                "name": "Tahir Raj Bhasin",
+                "profile": "https://image.tmdb.org/t/p/w342/A4ylMYWj8IqnmX74Two8c4Lp8jY.jpg"
+            },
+            {
+                "id": 1179459,
+                "name": "Varun Sharma",
+                "profile": "https://image.tmdb.org/t/p/w342/rRGTgMkR3eNRFaAEzdKr3JoLZ5j.jpg"
+            },
+            {
+                "id": 2192356,
+                "name": "Naveen Polishetty",
+                "profile": "https://image.tmdb.org/t/p/w342/gRiUWSinhzDdWciFxX4FMRzu30Y.jpg"
+            },
+            {
+                "id": 2248444,
+                "name": "Tushar Pandey",
+                "profile": "https://image.tmdb.org/t/p/w342/tPtfsEGy6cizyQTk4gzPbHPHWjJ.jpg"
+            },
+            {
+                "id": 1294161,
+                "name": "Saharsh Kumar Shukla",
+                "profile": "https://image.tmdb.org/t/p/w342/jBDpti5r8uOuNJAEApcJyvrlVFA.jpg"
+            },
+            {
+                "id": 126500,
+                "name": "Prateik Smita Patil",
+                "profile": "https://image.tmdb.org/t/p/w342/uq71pp9TfXR9W6tDz6xIYf4H9TP.jpg"
+            },
+            {
+                "id": 1784261,
+                "name": "Mohammad Samad",
+                "profile": "https://image.tmdb.org/t/p/w342/re9EbYoUrKVj38nNoet25vAxTOr.jpg"
+            },
+            {
+                "id": 2224412,
+                "name": "Nalneesh Neel"
+            }
+        ],
+        "providers": [
+            {
+                "name": "VI movies and tv",
+                "logo": "https://image.tmdb.org/t/p/w342/ePHvOQ7SUumUwIctSsXV7K95So5.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798409288663,
+        "updatedAt": 1798409288663
     }
 }
