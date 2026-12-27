@@ -1,0 +1,60 @@
+name: Android Release APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - "data/movies.json"
+      - "data/challenges.json"
+      - ".github/workflows/android-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Sync latest seed data into Android assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp data/movies.json android/app/src/main/assets/movies_seed.json
+          cp data/challenges.json android/app/src/main/assets/challenges_seed.json
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug \
+            -PversionCode=${{ github.run_number }} \
+            -PversionName=1.0.${{ github.run_number }}
+
+      - name: Rename APK asset
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk MyReelDiary-v1.0.${{ github.run_number }}.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: MyReelDiary v1.0.${{ github.run_number }}
+          body: |
+            Automated build from commit ${{ github.sha }}.
+            Open MyReelDiary on Android to download & install this update automatically.
+          files: MyReelDiary-v1.0.${{ github.run_number }}.apk
+          make_latest: "true"
