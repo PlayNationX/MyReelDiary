@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">MyReelDiary</string>
+    <string name="widget_description">Shows your daily watch streak, movies watched this month, and a quick + Log Movie button.</string>
 </resources>

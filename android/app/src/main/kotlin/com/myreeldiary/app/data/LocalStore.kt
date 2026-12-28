@@ -1,6 +1,7 @@
 package com.myreeldiary.app.data
 
 import android.content.Context
+import com.myreeldiary.app.widget.ReelDiaryWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +35,7 @@ class LocalStore(private val context: Context) {
         }
         _movies.value = readMap(moviesFile)
         _challenges.value = readMap(challengesFile)
+        ReelDiaryWidget.updateAllWidgets(context)
     }
 
     private fun seedFromAssets() {
@@ -68,6 +70,7 @@ class LocalStore(private val context: Context) {
     suspend fun replaceMovies(newMap: Map<String, MovieRecord>) = withContext(Dispatchers.IO) {
         _movies.value = newMap
         writeAtomic(moviesFile, json.encodeToString(newMap))
+        ReelDiaryWidget.updateAllWidgets(context)
     }
 
     suspend fun upsertMovie(id: String, record: MovieRecord): Map<String, MovieRecord> =
@@ -75,6 +78,7 @@ class LocalStore(private val context: Context) {
             val updated = _movies.value.toMutableMap().apply { put(id, record) }
             _movies.value = updated
             writeAtomic(moviesFile, json.encodeToString(updated))
+            ReelDiaryWidget.updateAllWidgets(context)
             updated
         }
 
@@ -82,6 +86,7 @@ class LocalStore(private val context: Context) {
         val updated = _movies.value.toMutableMap().apply { remove(id) }
         _movies.value = updated
         writeAtomic(moviesFile, json.encodeToString(updated))
+        ReelDiaryWidget.updateAllWidgets(context)
         updated
     }
 
@@ -92,6 +97,7 @@ class LocalStore(private val context: Context) {
             val updated = current.toMutableMap().apply { toRemove.forEach(::remove) }
             _movies.value = updated
             writeAtomic(moviesFile, json.encodeToString(updated))
+            ReelDiaryWidget.updateAllWidgets(context)
             toRemove.size to updated
         }
 

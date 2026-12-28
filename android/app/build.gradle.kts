@@ -108,6 +108,7 @@ dependencies {
   implementation(libs.coil.compose)
   implementation(libs.androidx.biometric)
   implementation(libs.androidx.security.crypto)
+  implementation(libs.androidx.glance.appwidget)
 
   testImplementation(libs.junit)
   testImplementation(libs.kotlinx.coroutines.test)

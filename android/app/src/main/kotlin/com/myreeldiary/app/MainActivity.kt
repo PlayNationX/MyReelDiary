@@ -1,5 +1,6 @@
 package com.myreeldiary.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -109,6 +110,28 @@ import java.time.format.DateTimeFormatter
 
 class MainActivity : AppCompatActivity() {
     private val viewModel: MainViewModel by viewModels()
+    private val pendingOpenAdd = mutableStateOf(false)
+
+    companion object {
+        const val ACTION_OPEN_ADD_MOVIE = "com.myreeldiary.app.ACTION_OPEN_ADD_MOVIE"
+        const val EXTRA_OPEN_ADD_MOVIE = "com.myreeldiary.app.OPEN_ADD_MOVIE"
+    }
+
+    private fun handleShortcutIntent(intent: Intent?) {
+        val shouldOpen = intent?.action == ACTION_OPEN_ADD_MOVIE ||
+            intent?.getBooleanExtra(EXTRA_OPEN_ADD_MOVIE, false) == true
+        if (shouldOpen) {
+            pendingOpenAdd.value = true
+            intent?.action = Intent.ACTION_MAIN
+            intent?.removeExtra(EXTRA_OPEN_ADD_MOVIE)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShortcutIntent(intent)
+    }
 
     private fun canUseBiometric(): Boolean {
         val mgr = BiometricManager.from(this)
@@ -138,10 +161,19 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        handleShortcutIntent(intent)
         setContent {
             val themeMode by viewModel.themeMode.collectAsState()
             val isLocked by viewModel.isLocked.collectAsState()
+            val shouldOpenAdd by pendingOpenAdd
             var settingUpPin by remember { mutableStateOf(false) }
+
+            LaunchedEffect(isLocked, shouldOpenAdd) {
+                if (!isLocked && shouldOpenAdd) {
+                    pendingOpenAdd.value = false
+                    viewModel.openAdd()
+                }
+            }
 
             MyReelDiaryTheme(mode = themeMode) {
                 if (settingUpPin) {
