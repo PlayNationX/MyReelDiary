@@ -7,6 +7,16 @@ plugins {
 val appVersionCode: Int = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
 val appVersionName: String = (project.findProperty("versionName") as String?) ?: "1.0.0"
 
+val keystorePath: String? = System.getenv("ANDROID_KEYSTORE_PATH")
+val keystorePassword: String? = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+val keyAliasEnv: String? = System.getenv("ANDROID_KEY_ALIAS")
+val keyPasswordEnv: String? = System.getenv("ANDROID_KEY_PASSWORD")
+val hasReleaseSigning = !keystorePath.isNullOrBlank() &&
+  file(keystorePath).exists() &&
+  !keystorePassword.isNullOrBlank() &&
+  !keyAliasEnv.isNullOrBlank() &&
+  !keyPasswordEnv.isNullOrBlank()
+
 android {
   namespace = "com.myreeldiary.app"
   compileSdk = 36
@@ -25,9 +35,28 @@ android {
     buildConfigField("String", "FIREBASE_RTDB_URL", "\"https://myreeldiary-97a7e-default-rtdb.asia-southeast1.firebasedatabase.app\"")
   }
 
+  signingConfigs {
+    if (hasReleaseSigning) {
+      create("release") {
+        storeFile = file(keystorePath!!)
+        storePassword = keystorePassword
+        keyAlias = keyAliasEnv
+        keyPassword = keyPasswordEnv
+      }
+    }
+  }
+
   buildTypes {
+    debug {
+      if (hasReleaseSigning) {
+        signingConfig = signingConfigs.getByName("release")
+      }
+    }
     release {
       isMinifyEnabled = false
+      if (hasReleaseSigning) {
+        signingConfig = signingConfigs.getByName("release")
+      }
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
   }

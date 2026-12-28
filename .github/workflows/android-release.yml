@@ -36,17 +36,48 @@ jobs:
           cp data/movies.json android/app/src/main/assets/movies_seed.json
           cp data/challenges.json android/app/src/main/assets/challenges_seed.json
 
-      - name: Build Debug APK
+      - name: Decode release signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for var in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!var:-}" ]; then
+              echo "::error::Missing required GitHub secret: $var"
+              echo "Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD in Settings -> Secrets and variables -> Actions."
+              exit 1
+            fi
+          done
+          KS_PATH="$RUNNER_TEMP/myreeldiary-release.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$KS_PATH"
+          echo "ANDROID_KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"
+
+      - name: Build Signed Release APK
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug \
+          ./gradlew assembleRelease \
             -PversionCode=${{ github.run_number }} \
             -PversionName=1.0.${{ github.run_number }}
 
-      - name: Rename APK asset
+      - name: Verify APK signature and stage asset
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk MyReelDiary-v1.0.${{ github.run_number }}.apk
+          cp android/app/build/outputs/apk/release/app-release.apk MyReelDiary-v1.0.${{ github.run_number }}.apk
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs MyReelDiary-v1.0.${{ github.run_number }}.apk
+          fi
+
+      - name: Clean up decoded keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/myreeldiary-release.jks"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -54,7 +85,7 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: MyReelDiary v1.0.${{ github.run_number }}
           body: |
-            Automated build from commit ${{ github.sha }}.
+            Automated signed build from commit ${{ github.sha }}.
             Open MyReelDiary on Android to download & install this update automatically.
           files: MyReelDiary-v1.0.${{ github.run_number }}.apk
           make_latest: "true"
