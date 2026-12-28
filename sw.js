@@ -9,7 +9,7 @@
   as the APP_BUILD constant inside index.html — otherwise old tabs may keep
   serving a stale cached shell.
 */
-const CACHE_NAME = 'reeldiary-shell-v18';
+const CACHE_NAME = 'reeldiary-shell-v19';
 const SHELL_FILES = [
   './',
   './index.html',

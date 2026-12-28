@@ -104,6 +104,18 @@ class SecurePrefs(context: Context) {
         get() = prefs.getBoolean("pending_push", false)
         set(value) = prefs.edit().putBoolean("pending_push", value).apply()
 
+    var csvExports: Int
+        get() = prefs.getInt("csv_exports", 0)
+        set(value) = prefs.edit().putInt("csv_exports", value).apply()
+
+    var dataImports: Int
+        get() = prefs.getInt("data_imports", 0)
+        set(value) = prefs.edit().putInt("data_imports", value).apply()
+
+    var unlockedAchievements: Set<String>
+        get() = prefs.getStringSet("unlocked_achievements_ever", emptySet())?.toSet() ?: emptySet()
+        set(value) = prefs.edit().putStringSet("unlocked_achievements_ever", value).apply()
+
     companion object {
         fun sha256(input: String): String {
             val digest = MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))

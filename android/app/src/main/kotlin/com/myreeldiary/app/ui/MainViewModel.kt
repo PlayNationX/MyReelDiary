@@ -39,6 +39,7 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     val prefs = SecurePrefs(application)
@@ -467,6 +468,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     return@launch
                 }
                 store.replaceMovies(imported)
+                prefs.dataImports = prefs.dataImports + 1
                 toast("Imported ${imported.size} movies from Firebase")
                 pushMoviesIfConfigured(imported, "Import ${imported.size} movies from Firebase")
             } catch (e: Exception) {
@@ -501,6 +503,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             })
         }
         val dir = File(getApplication<Application>().cacheDir, "exports").apply { mkdirs() }
+        prefs.csvExports = prefs.csvExports + 1
         return File(dir, "my-reel-diary-export.csv").apply { writeText(sb.toString(), Charsets.UTF_8) }
     }
 
@@ -594,38 +597,319 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun computeAchievements(all: List<MovieRecord>): List<AchievementInfo> {
+    fun computeAchievements(
+        all: List<MovieRecord>,
+        challenges: Map<String, ChallengeRecord> = store.challenges.value
+    ): List<AchievementInfo> {
         val watched = all.filter { (it.status.ifBlank { "watched" }) == "watched" }
-        val genres = watched.flatMap { it.genre }.toSet().size
-        val directors = watched.map { it.director }.filter { it.isNotBlank() }.toSet().size
-        val actors = watched.flatMap { it.cast }.map { it.name }.filter { it.isNotBlank() }.toSet().size
-        val perfect = watched.count { (it.myRating ?: 0.0) >= 10.0 }
+        val n = watched.size
+        val genreCounts = mutableMapOf<String, Int>()
+        watched.forEach { m -> m.genre.forEach { g -> if (g.isNotBlank()) genreCounts[g] = (genreCounts[g] ?: 0) + 1 } }
+        val dirCounts = mutableMapOf<String, Int>()
+        watched.forEach { m -> if (m.director.isNotBlank()) dirCounts[m.director] = (dirCounts[m.director] ?: 0) + 1 }
+        val actorCounts = mutableMapOf<String, Int>()
+        watched.forEach { m -> m.cast.forEach { c -> if (c.name.isNotBlank()) actorCounts[c.name] = (actorCounts[c.name] ?: 0) + 1 } }
+
+        val uniqueGenres = genreCounts.size
+        val uniqueDirectors = dirCounts.size
+        val uniqueActors = actorCounts.size
+        val maxDir = dirCounts.values.maxOrNull() ?: 0
+        val maxActor = actorCounts.values.maxOrNull() ?: 0
+        val maxGenre = genreCounts.values.maxOrNull() ?: 0
+
+        val rated = watched.filter { (it.myRating ?: 0.0) > 0.0 }
+        val withImdb = rated.filter { it.imdbRating?.toDoubleOrNull() != null }
+        val avgRating = if (rated.isNotEmpty()) rated.sumOf { it.myRating ?: 0.0 } / rated.size else 0.0
+        val perfectTens = rated.count { (it.myRating ?: 0.0) == 10.0 }
+        val wholeRatingsUsed = rated.mapNotNull { it.myRating?.roundToInt()?.takeIf { r -> r in 1..10 } }.toSet().size
+
+        fun rtScore(m: MovieRecord): Double? = m.rtRating?.replace("%", "")?.trim()?.toDoubleOrNull()
+        fun metaScore(m: MovieRecord): Double? = m.metacriticRating?.substringBefore("/")?.trim()?.toDoubleOrNull()
+        fun imdbScore(m: MovieRecord): Double? = m.imdbRating?.trim()?.toDoubleOrNull()
+        fun g(name: String): Int = genreCounts[name] ?: 0
+        fun industry(name: String): Int = watched.count { it.industry == name }
+        fun onWord(word: String): Int = watched.count { it.watchedOn.orEmpty().lowercase().contains(word) }
+        val tvRegex = Regex("\\btv\\b", RegexOption.IGNORE_CASE)
+        val ukRegex = Regex("united kingdom|\\buk\\b", RegexOption.IGNORE_CASE)
+        val usRegex = Regex("united states|\\busa?\\b", RegexOption.IGNORE_CASE)
+
         val favs = all.count { it.favorite }
+        val wantCount = all.count { it.status == "want" }
+        val watchingCount = all.count { it.status == "watching" }
         val countries = watched.mapNotNull { it.country?.takeIf(String::isNotBlank) }.toSet().size
         val langs = watched.mapNotNull { it.language?.takeIf(String::isNotBlank) }.toSet().size
+        val nonEnglish = watched.count { !it.language.isNullOrBlank() && !it.language.equals("english", ignoreCase = true) }
+        val indianIndustries = listOf("Mollywood", "Kollywood", "Tollywood", "Bollywood", "Sandalwood")
+            .count { industry(it) > 0 }
         val monthly = computeMonthlyCount(watched)
         val tagged = all.count { it.tags.isNotEmpty() }
+        val uniqueTags = all.flatMap { it.tags }.toSet().size
+        val noted = all.count { it.notes.trim().isNotEmpty() }
+        val longNotes = all.count { it.notes.trim().length >= 300 }
+        val platforms = watched.mapNotNull { it.watchedOn?.trim()?.lowercase()?.takeIf(String::isNotBlank) }.toSet().size
+
+        // Date-based stats
+        val dated = watched.mapNotNull { m ->
+            val d = m.watchDate?.take(10)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            if (d != null) m to d else null
+        }
+        val perDay = mutableMapOf<LocalDate, Int>()
+        val perMonth = mutableMapOf<String, Int>()
+        val perYearMonths = mutableMapOf<Int, MutableSet<Int>>()
+        val genresByMonth = mutableMapOf<String, MutableSet<String>>()
+        dated.forEach { (m, d) ->
+            val ym = "${d.year}-${d.monthValue.toString().padStart(2, '0')}"
+            perDay[d] = (perDay[d] ?: 0) + 1
+            perMonth[ym] = (perMonth[ym] ?: 0) + 1
+            perYearMonths.getOrPut(d.year) { mutableSetOf() }.add(d.monthValue)
+            genresByMonth.getOrPut(ym) { mutableSetOf() }.addAll(m.genre)
+        }
+        val dayKeys = perDay.keys.sorted()
+        val maxPerDay = perDay.values.maxOrNull() ?: 0
+        val maxPerMonth = perMonth.values.maxOrNull() ?: 0
+        val bestYearMonths = perYearMonths.values.maxOfOrNull { it.size } ?: 0
+        val yearsActive = dayKeys.map { it.year }.toSet().size
+        val daysOfWeek = dayKeys.map { it.dayOfWeek }.toSet().size
+        val maxGenresInMonth = genresByMonth.values.maxOfOrNull { it.size } ?: 0
+        val bestDayStreak = computeDailyStreak(watched).best
+
+        // Consecutive Monday-based weeks
+        val weekKeys = dayKeys.map { Math.floorDiv(it.toEpochDay() + 3L, 7L) }.toSet().sorted()
+        var bestWeekStreak = 0
+        var run = 0
+        var prevWeek: Long? = null
+        weekKeys.forEach { w ->
+            run = if (prevWeek != null && w - prevWeek!! == 1L) run + 1 else 1
+            if (run > bestWeekStreak) bestWeekStreak = run
+            prevWeek = w
+        }
+        val weekendWatches = perDay.entries.sumOf { (d, cnt) ->
+            val dow = d.dayOfWeek.value
+            if (dow == 6 || dow == 7) cnt else 0
+        }
+        fun onDate(mm: Int, dd: Int): Int = if (dayKeys.any { it.monthValue == mm && it.dayOfMonth == dd }) 1 else 0
+        val summerCount = dated.count { it.second.monthValue in 6..8 }
+        val winterCount = dated.count { it.second.monthValue == 12 || it.second.monthValue <= 2 }
+        val spookySeason = if (dated.any { it.second.monthValue == 10 && it.first.genre.contains("Horror") }) 1 else 0
+        val valentineWatch = if (dated.any { it.second.monthValue == 2 && it.second.dayOfMonth == 14 && it.first.genre.contains("Romance") }) 1 else 0
+
+        // Eras & runtime
+        val decades = watched.mapNotNull { it.year }.map { (it / 10) * 10 }.toSet().size
+        val centuries = watched.mapNotNull { it.year }.map { (it - 1) / 100 }.toSet().size
+        val totalHours = (watched.sumOf { it.runtime ?: 0 } / 60.0).toInt()
+        val freshRelease = dated.count { (m, d) -> m.year != null && m.year == d.year }
+
+        // Director + actor duo counts
+        val duoCounts = mutableMapOf<String, Int>()
+        watched.forEach { m ->
+            if (m.director.isBlank()) return@forEach
+            m.cast.map { it.name }.filter { it.isNotBlank() }.toSet().forEach { actor ->
+                val key = "${m.director}||$actor"
+                duoCounts[key] = (duoCounts[key] ?: 0) + 1
+            }
+        }
+        val maxDuo = duoCounts.values.maxOrNull() ?: 0
+
+        val challengeCount = challenges.size
+        val ukCount = watched.count { ukRegex.containsMatchIn(it.country.orEmpty()) }
+        val usCount = watched.count { usRegex.containsMatchIn(it.country.orEmpty()) }
+        val tvCount = watched.count { tvRegex.containsMatchIn(it.watchedOn.orEmpty()) }
 
         fun a(icon: String, label: String, cur: Int, target: Int) =
             AchievementInfo(icon, label, min(cur, target), target, cur >= target)
 
-        return listOf(
-            a("🎬", "First Watch", watched.size, 1),
-            a("🍿", "10 Movies", watched.size, 10),
-            a("🏆", "50 Movies", watched.size, 50),
-            a("💯", "100 Movies", watched.size, 100),
-            a("👑", "250 Movies", watched.size, 250),
-            a("🎭", "5 Genres", genres, 5),
-            a("🌈", "10 Genres", genres, 10),
-            a("🎥", "10 Directors", directors, 10),
-            a("⭐", "20 Actors", actors, 20),
-            a("🔟", "Five 10s", perfect, 5),
+        val defs = listOf(
+            // Base (15)
+            a("🎬", "First Watch", n, 1),
+            a("🍿", "10 Movies", n, 10),
+            a("🏆", "50 Movies", n, 50),
+            a("💯", "100 Movies", n, 100),
+            a("👑", "250 Movies", n, 250),
+            a("🎭", "5 Genres", uniqueGenres, 5),
+            a("🌈", "10 Genres", uniqueGenres, 10),
+            a("🎥", "10 Directors", uniqueDirectors, 10),
+            a("⭐", "20 Actors Seen", uniqueActors, 20),
+            a("🔟", "Five Perfect 10s", perfectTens, 5),
             a("❤️", "5 Favorites", favs, 5),
             a("🌍", "5 Countries", countries, 5),
             a("🗣️", "3 Languages", langs, 3),
-            a("🔥", "4 This Month", monthly, 4),
-            a("🏷️", "10 Tagged", tagged, 10)
+            a("🔥", "4-Week Streak", monthly, 4),
+            a("🏷️", "Tag 10 Movies", tagged, 10),
+
+            // Volume & Collection (13)
+            a("🌱", "5 Movies", n, 5),
+            a("🎞️", "25 Movies", n, 25),
+            a("📼", "75 Movies", n, 75),
+            a("🚀", "150 Movies", n, 150),
+            a("🌠", "200 Movies", n, 200),
+            a("📆", "A Movie a Day", n, 365),
+            a("💎", "500 Movies", n, 500),
+            a("🏛️", "1000 Movies", n, 1000),
+            a("📝", "Watchlist Starter", wantCount, 5),
+            a("📚", "Watchlist Hoarder", wantCount, 25),
+            a("📋", "Watchlist Curator", wantCount, 50),
+            a("⛰️", "Backlog Boss", wantCount, 100),
+            a("📺", "Now Playing", watchingCount, 1),
+
+            // Time & Habits (26)
+            a("🛋️", "Weekend Warrior", weekendWatches, 10),
+            a("🎟️", "Double Feature", maxPerDay, 2),
+            a("🎪", "Triple Feature", maxPerDay, 3),
+            a("🏃", "Marathon Day", maxPerDay, 5),
+            a("🔥", "3-Day Streak", bestDayStreak, 3),
+            a("📅", "7-Day Streak", bestDayStreak, 7),
+            a("🔆", "14-Day Streak", bestDayStreak, 14),
+            a("☄️", "30-Day Streak", bestDayStreak, 30),
+            a("🌠", "60-Day Streak", bestDayStreak, 60),
+            a("🪐", "100-Day Streak", bestDayStreak, 100),
+            a("🌞", "365-Day Streak", bestDayStreak, 365),
+            a("🗓️", "8-Week Streak", bestWeekStreak, 8),
+            a("🗓️", "Full Week", daysOfWeek, 7),
+            a("📈", "Busy Month", maxPerMonth, 10),
+            a("🌋", "Binge Month", maxPerMonth, 20),
+            a("🔄", "All 12 Months", bestYearMonths, 12),
+            a("🌤️", "50 Watch Days", dayKeys.size, 50),
+            a("🌗", "100 Watch Days", dayKeys.size, 100),
+            a("☀️", "Summer Blockbuster", summerCount, 5),
+            a("❄️", "Winter Cozy", winterCount, 5),
+            a("🎃", "Spooky Season", spookySeason, 1),
+            a("💝", "Valentine Watch", valentineWatch, 1),
+            a("🎆", "New Year Opener", onDate(1, 1), 1),
+            a("🎄", "Christmas Cinema", onDate(12, 25), 1),
+            a("⌚", "Two Years Strong", yearsActive, 2),
+            a("⏳", "Three Years Strong", yearsActive, 3),
+
+            // Ratings & Taste (18)
+            a("✍️", "Critic", rated.size, 25),
+            a("🧐", "Seasoned Critic", rated.size, 100),
+            a("🏅", "Master Critic", rated.size, 200),
+            a("😤", "Harsh Critic", rated.count { (it.myRating ?: 0.0) <= 3.0 }, 5),
+            a("🤗", "Generous Soul", if (rated.size >= 20 && avgRating >= 8.0) 1 else 0, 1),
+            a("🤨", "Picky Viewer", if (rated.size >= 20 && avgRating <= 6.0) 1 else 0, 1),
+            a("🔟", "Ten Perfect 10s", perfectTens, 10),
+            a("💠", "Top Shelf", rated.count { (it.myRating ?: 0.0) >= 9.0 }, 25),
+            a("🎨", "Full Spectrum", wholeRatingsUsed, 8),
+            a("🌟", "IMDb Darling", watched.count { (imdbScore(it) ?: -1.0) >= 8.0 }, 15),
+            a("📉", "Tough Crowd", withImdb.count { (imdbScore(it) ?: 0.0) >= 7.5 && (it.myRating ?: 10.0) <= 5.0 }, 5),
+            a("🕵️", "Hidden Gem Hunter", withImdb.count { (imdbScore(it) ?: 10.0) < 6.0 && (it.myRating ?: 0.0) >= 8.0 }, 5),
+            a("🙃", "Against the Grain", withImdb.count { abs((it.myRating ?: 0.0) - (imdbScore(it) ?: 0.0)) >= 2.0 }, 5),
+            a("🎯", "Spot On", withImdb.count { abs((it.myRating ?: 0.0) - (imdbScore(it) ?: 0.0)) <= 0.5 }, 10),
+            a("🍅", "Certified Fresh", watched.count { (rtScore(it) ?: -1.0) >= 90.0 }, 10),
+            a("🛡️", "Rotten Defender", rated.count { val r = rtScore(it); r != null && r < 50.0 && (it.myRating ?: 0.0) >= 7.0 }, 3),
+            a("🥇", "Gold Standard", watched.count { (metaScore(it) ?: -1.0) >= 80.0 }, 10),
+            a("📜", "Critical Consensus", rated.count { val m = metaScore(it); m != null && m >= 80.0 && (it.myRating ?: 0.0) >= 8.0 }, 3),
+
+            // Genres (23)
+            a("🧟", "Horror Hound", g("Horror"), 10),
+            a("😂", "Laugh Track", g("Comedy"), 10),
+            a("🎭", "Drama Devotee", g("Drama"), 10),
+            a("😰", "Thrill Seeker", g("Thriller"), 10),
+            a("💥", "Action Hero", g("Action"), 10),
+            a("🚀", "Sci-Fi Explorer", g("Science Fiction") + g("Sci-Fi"), 10),
+            a("💘", "Romantic at Heart", g("Romance"), 10),
+            a("🧸", "Animation Fan", g("Animation"), 10),
+            a("🎙️", "Documentary Buff", g("Documentary"), 5),
+            a("🔫", "Crime Scene", g("Crime"), 10),
+            a("🔍", "Mystery Solver", g("Mystery"), 10),
+            a("🐉", "Fantasy Wanderer", g("Fantasy"), 10),
+            a("⚔️", "War Chronicler", g("War"), 5),
+            a("📜", "History Buff", g("History"), 5),
+            a("🗺️", "Adventure Seeker", g("Adventure"), 5),
+            a("👪", "Family Night", g("Family"), 5),
+            a("🎵", "Music Lover", g("Music"), 3),
+            a("🤠", "Western Drifter", g("Western"), 3),
+            a("🔀", "Multi-Genre Mix", watched.count { it.genre.size >= 3 }, 10),
+            a("👑", "Genre Purist", maxGenre, 25),
+            a("🌐", "15 Genres", uniqueGenres, 15),
+            a("⚖️", "Genre Balance", genreCounts.values.count { it >= 5 }, 5),
+            a("🦘", "Genre Hopper", maxGenresInMonth, 5),
+
+            // People (12)
+            a("🤝", "Loyal Fan", maxDir, 3),
+            a("🎬", "Director's Cut", maxDir, 5),
+            a("🧵", "Auteur Devotee", maxDir, 10),
+            a("🎥", "25 Directors", uniqueDirectors, 25),
+            a("🎬", "50 Directors", uniqueDirectors, 50),
+            a("🏛️", "100 Directors", uniqueDirectors, 100),
+            a("🌟", "50 Actors Seen", uniqueActors, 50),
+            a("✨", "100 Actors Seen", uniqueActors, 100),
+            a("✨", "200 Actors Seen", uniqueActors, 200),
+            a("🎤", "Actor Loyalist", maxActor, 5),
+            a("📣", "Superfan", maxActor, 10),
+            a("🤜", "Dynamic Duo", maxDuo, 3),
+
+            // World Cinema (16)
+            a("🧭", "10 Countries", countries, 10),
+            a("🌏", "20 Countries", countries, 20),
+            a("🗺️", "5 Languages", langs, 5),
+            a("💬", "10 Languages", langs, 10),
+            a("🗣️", "Polyglot", langs, 15),
+            a("🥥", "Mollywood Fan", industry("Mollywood"), 10),
+            a("🎺", "Kollywood Fan", industry("Kollywood"), 10),
+            a("🌶️", "Tollywood Fan", industry("Tollywood"), 10),
+            a("💃", "Bollywood Fan", industry("Bollywood"), 10),
+            a("🌻", "Sandalwood Fan", industry("Sandalwood"), 5),
+            a("🛕", "Indian Cinema Tour", indianIndustries, 4),
+            a("🇮🇳", "All 5 Indian Woods", indianIndustries, 5),
+            a("🇬🇧", "British Cinema", ukCount, 5),
+            a("🇺🇸", "Hollywood Regular", usCount, 25),
+            a("🔤", "Subtitle Reader", nonEnglish, 10),
+            a("💬", "Subtitle Devotee", nonEnglish, 50),
+
+            // Eras & Runtime (17)
+            a("🎩", "Classic Cinema", watched.count { (it.year ?: 9999) < 1980 }, 10),
+            a("🕰️", "Golden Age", watched.count { (it.year ?: 9999) < 1960 }, 5),
+            a("🔇", "Silent Era", watched.count { (it.year ?: 9999) < 1930 }, 1),
+            a("🧬", "Decade Hopper", decades, 5),
+            a("🌐", "Century Club", centuries, 2),
+            a("📼", "80s Throwback", watched.count { it.year in 1980..1989 }, 5),
+            a("📟", "90s Kid", watched.count { it.year in 1990..1999 }, 10),
+            a("💿", "2000s Nostalgia", watched.count { it.year in 2000..2009 }, 10),
+            a("📱", "2010s Decade", watched.count { it.year in 2010..2019 }, 20),
+            a("🔮", "2020s Modern", watched.count { it.year in 2020..2029 }, 25),
+            a("🆕", "Fresh Release", freshRelease, 10),
+            a("🏔️", "Long Haul", watched.count { (it.runtime ?: 0) >= 180 }, 5),
+            a("🐘", "Epic Endurance", watched.count { (it.runtime ?: 0) >= 240 }, 1),
+            a("⚡", "Short & Sweet", watched.count { val r = it.runtime ?: 0; r in 1..90 }, 10),
+            a("⌛", "100 Hours Watched", totalHours, 100),
+            a("🌌", "500 Hours Watched", totalHours, 500),
+            a("⏱️", "1000 Hours Watched", totalHours, 1000),
+
+            // Platforms, Notes & Organizing (14)
+            a("🎦", "Theater Goer", onWord("theat"), 10),
+            a("🏟️", "Big Screen Regular", onWord("theat"), 25),
+            a("🔴", "Netflix Regular", onWord("netflix"), 25),
+            a("🔵", "Prime Regular", onWord("prime"), 25),
+            a("📺", "TV Couch Potato", tvCount, 10),
+            a("🔀", "Platform Hopper", platforms, 5),
+            a("🗒️", "Note Taker", noted, 10),
+            a("📓", "Diary Dedicated", noted, 50),
+            a("🖋️", "Wordsmith", longNotes, 5),
+            a("📂", "Tag Master", tagged, 25),
+            a("🏷️", "Tag Collector", uniqueTags, 10),
+            a("🗃️", "Curator", uniqueTags, 5),
+            a("💖", "10 Favorites", favs, 10),
+            a("💝", "25 Favorites", favs, 25),
+
+            // App Usage (4 — web-only wrap-up & collage excluded on Android)
+            a("📥", "Data Migrator", prefs.dataImports, 1),
+            a("💾", "Backup Keeper", prefs.csvExports, 1),
+            a("🏁", "Challenger", challengeCount, 1),
+            a("🥇", "Challenge Collector", challengeCount, 5)
         )
+
+        // Sticky unlocked badges stay unlocked even if data later changes
+        val everSet = prefs.unlockedAchievements.toMutableSet()
+        var changed = false
+        val out = defs.map { d ->
+            val now = d.current >= d.target
+            val sticky = d.label in everSet
+            val unlocked = now || sticky
+            if (unlocked && everSet.add(d.label)) changed = true
+            if (sticky && !now) d.copy(current = d.target, unlocked = true) else d.copy(unlocked = unlocked)
+        }
+        if (changed) prefs.unlockedAchievements = everSet
+        return out
     }
 
     private fun normalizeTitle(s: String): String =

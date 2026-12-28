@@ -607,6 +607,19 @@
     text-shadow: 0 1px 0 rgba(255,255,255,0.2);
   }
   /* Achievements */
+  .ach-header{display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;}
+  .ach-header .section-label{margin: 0;}
+  .ach-count{font-size: 11px; color: var(--brass-light); font-family: var(--font-mono); letter-spacing: .3px;}
+  .ach-filters{display: flex; gap: 6px; margin-bottom: 10px;}
+  .ach-filter-btn{
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
+    background: transparent; color: var(--paper-dim); border: 1px solid var(--border, #5C3A24);
+    transition: all 0.15s ease;
+  }
+  .ach-filter-btn.active{
+    background: linear-gradient(180deg, #E8C84A 0%, #C9A227 100%);
+    color: #1C1208; border-color: #E8C84A;
+  }
   .badge-grid{display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px;}
   .achievement{
     background: linear-gradient(180deg, #3D2617 0%, #2A1A0F 100%);
@@ -1785,7 +1798,7 @@ const firebaseConfig = {
   appId: "1:993040866121:web:97976fc5d1d2c2de11d898"
 };
 
-const APP_BUILD = 18; // bump this on every deploy; watchdog below reloads stale tabs
+const APP_BUILD = 19; // bump this on every deploy; watchdog below reloads stale tabs
 
 /* TMDb API — primary search source (best coverage of Indian regional cinema: Hindi, Tamil,
    Malayalam, Telugu, etc.). Free at https://www.themoviedb.org/settings/api */
@@ -3266,20 +3279,53 @@ function computeExtraAchievements(watched, all, dirCounts, actorCounts, genreCou
   try { usage = JSON.parse(localStorage.getItem('myreeldiary_analytics')) || {}; } catch (e) {}
   const challengeCount = (typeof challenges === 'object' && challenges) ? Object.keys(challenges).length : 0;
 
+  // additional computed stats for expanded achievements
+  const daysOfWeek = new Set(dayKeys.map(k => new Date(dayNum(k) * 86400000).getUTCDay())).size;
+  const monthNum = m => /^\d{4}-\d{2}/.test(m.watchDate || '') ? Number(m.watchDate.slice(5, 7)) : null;
+  const summerCount = dated.filter(m => { const mo = monthNum(m); return mo >= 6 && mo <= 8; }).length;
+  const winterCount = dated.filter(m => { const mo = monthNum(m); return mo === 12 || mo === 1 || mo === 2; }).length;
+  const spookySeason = dated.some(m => monthNum(m) === 10 && (m.genre || []).includes('Horror')) ? 1 : 0;
+  const valentineWatch = dated.some(m => day(m).slice(5) === '02-14' && (m.genre || []).includes('Romance')) ? 1 : 0;
+
+  const meta = m => num(String(m.metacriticRating || '').split('/')[0]);
+  const wholeRatingsUsed = new Set(
+    rated.map(m => Math.round(Number(m.myRating))).filter(r => r >= 1 && r <= 10)
+  ).size;
+  const maxGenre = Math.max(0, ...Object.values(genreCounts));
+  const duoCounts = {};
+  watched.forEach(m => {
+    if (!m.director) return;
+    const seenActors = new Set();
+    (m.cast || []).forEach(c => {
+      if (!c.name || seenActors.has(c.name)) return;
+      seenActors.add(c.name);
+      const key = m.director + '||' + c.name;
+      duoCounts[key] = (duoCounts[key] || 0) + 1;
+    });
+  });
+  const maxDuo = Math.max(0, ...Object.values(duoCounts));
+  const centuries = new Set(watched.filter(m => yr(m)).map(m => Math.floor((yr(m) - 1) / 100))).size;
+  const ukCount = watched.filter(m => /united kingdom|\buk\b/.test(lc(m.country))).length;
+  const usCount = watched.filter(m => /united states|\busa?\b/.test(lc(m.country))).length;
+  const tvCount = watched.filter(m => /\btv\b/.test(lc(m.watchedOn))).length;
+
   return [
-    /* ===== Volume & Collection (10) ===== */
+    /* ===== Volume & Collection (13) ===== */
+    A('🌱', '5 Movies', n, 5),
     A('🎞️', '25 Movies', n, 25),
     A('📼', '75 Movies', n, 75),
     A('🚀', '150 Movies', n, 150),
+    A('🌠', '200 Movies', n, 200),
     A('📆', 'A Movie a Day', n, 365),
     A('💎', '500 Movies', n, 500),
     A('🏛️', '1000 Movies', n, 1000),
     A('📝', 'Watchlist Starter', wantCount, 5),
     A('📚', 'Watchlist Hoarder', wantCount, 25),
+    A('📋', 'Watchlist Curator', wantCount, 50),
     A('⛰️', 'Backlog Boss', wantCount, 100),
     A('📺', 'Now Playing', watchingCount, 1),
 
-    /* ===== Time & Habits (19) ===== */
+    /* ===== Time & Habits (26) ===== */
     A('🛋️', 'Weekend Warrior', weekendWatches, 10),
     A('🎟️', 'Double Feature', maxPerDay, 2),
     A('🎪', 'Triple Feature', maxPerDay, 3),
@@ -3292,29 +3338,42 @@ function computeExtraAchievements(watched, all, dirCounts, actorCounts, genreCou
     A('🪐', '100-Day Streak', bestDayStreak, 100),
     A('🌞', '365-Day Streak', bestDayStreak, 365),
     A('🗓️', '8-Week Streak', bestWeekStreak, 8),
+    A('🗓️', 'Full Week', daysOfWeek, 7),
     A('📈', 'Busy Month', maxPerMonth, 10),
     A('🌋', 'Binge Month', maxPerMonth, 20),
     A('🔄', 'All 12 Months', bestYearMonths, 12),
+    A('🌤️', '50 Watch Days', dayKeys.length, 50),
     A('🌗', '100 Watch Days', dayKeys.length, 100),
+    A('☀️', 'Summer Blockbuster', summerCount, 5),
+    A('❄️', 'Winter Cozy', winterCount, 5),
+    A('🎃', 'Spooky Season', spookySeason, 1),
+    A('💝', 'Valentine Watch', valentineWatch, 1),
     A('🎆', 'New Year Opener', onDate('01', '01') ? 1 : 0, 1),
     A('🎄', 'Christmas Cinema', onDate('12', '25') ? 1 : 0, 1),
+    A('⌚', 'Two Years Strong', yearsActive, 2),
     A('⏳', 'Three Years Strong', yearsActive, 3),
 
-    /* ===== Ratings & Taste (12) ===== */
+    /* ===== Ratings & Taste (18) ===== */
     A('✍️', 'Critic', rated.length, 25),
     A('🧐', 'Seasoned Critic', rated.length, 100),
+    A('🏅', 'Master Critic', rated.length, 200),
     A('😤', 'Harsh Critic', rated.filter(m => Number(m.myRating) <= 3).length, 5),
     A('🤗', 'Generous Soul', rated.length >= 20 && avgRating >= 8 ? 1 : 0, 1),
     A('🤨', 'Picky Viewer', rated.length >= 20 && avgRating <= 6 ? 1 : 0, 1),
     A('🔟', 'Ten Perfect 10s', rated.filter(m => Number(m.myRating) === 10).length, 10),
     A('💠', 'Top Shelf', rated.filter(m => Number(m.myRating) >= 9).length, 25),
+    A('🎨', 'Full Spectrum', wholeRatingsUsed, 8),
+    A('🌟', 'IMDb Darling', watched.filter(m => num(m.imdbRating) !== null && num(m.imdbRating) >= 8).length, 15),
+    A('📉', 'Tough Crowd', withImdb.filter(m => num(m.imdbRating) >= 7.5 && Number(m.myRating) <= 5).length, 5),
     A('🕵️', 'Hidden Gem Hunter', withImdb.filter(m => num(m.imdbRating) < 6 && Number(m.myRating) >= 8).length, 5),
     A('🙃', 'Against the Grain', withImdb.filter(m => Math.abs(Number(m.myRating) - num(m.imdbRating)) >= 2).length, 5),
     A('🎯', 'Spot On', withImdb.filter(m => Math.abs(Number(m.myRating) - num(m.imdbRating)) <= 0.5).length, 10),
     A('🍅', 'Certified Fresh', watched.filter(m => rt(m) !== null && rt(m) >= 90).length, 10),
     A('🛡️', 'Rotten Defender', rated.filter(m => rt(m) !== null && rt(m) < 50 && Number(m.myRating) >= 7).length, 3),
+    A('🥇', 'Gold Standard', watched.filter(m => meta(m) !== null && meta(m) >= 80).length, 10),
+    A('📜', 'Critical Consensus', rated.filter(m => meta(m) !== null && meta(m) >= 80 && Number(m.myRating) >= 8).length, 3),
 
-    /* ===== Genres (17) ===== */
+    /* ===== Genres (23) ===== */
     A('🧟', 'Horror Hound', g('Horror'), 10),
     A('😂', 'Laugh Track', g('Comedy'), 10),
     A('🎭', 'Drama Devotee', g('Drama'), 10),
@@ -3329,6 +3388,12 @@ function computeExtraAchievements(watched, all, dirCounts, actorCounts, genreCou
     A('🐉', 'Fantasy Wanderer', g('Fantasy'), 10),
     A('⚔️', 'War Chronicler', g('War'), 5),
     A('📜', 'History Buff', g('History'), 5),
+    A('🗺️', 'Adventure Seeker', g('Adventure'), 5),
+    A('👪', 'Family Night', g('Family'), 5),
+    A('🎵', 'Music Lover', g('Music'), 3),
+    A('🤠', 'Western Drifter', g('Western'), 3),
+    A('🔀', 'Multi-Genre Mix', watched.filter(m => (m.genre || []).length >= 3).length, 10),
+    A('👑', 'Genre Purist', maxGenre, 25),
     A('🌐', '15 Genres', Object.keys(genreCounts).length, 15),
     A('⚖️', 'Genre Balance', Object.values(genreCounts).filter(c => c >= 5).length, 5),
     A('🦘', 'Genre Hopper', (() => {
@@ -3338,50 +3403,69 @@ function computeExtraAchievements(watched, all, dirCounts, actorCounts, genreCou
       return Object.values(byMonth).reduce((a, s) => Math.max(a, s.size), 0);
     })(), 5),
 
-    /* ===== People (8) ===== */
+    /* ===== People (12) ===== */
     A('🤝', 'Loyal Fan', maxDir, 3),
     A('🎬', "Director's Cut", maxDir, 5),
     A('🧵', 'Auteur Devotee', maxDir, 10),
     A('🎥', '25 Directors', Object.keys(dirCounts).length, 25),
+    A('🎬', '50 Directors', Object.keys(dirCounts).length, 50),
+    A('🏛️', '100 Directors', Object.keys(dirCounts).length, 100),
     A('🌟', '50 Actors Seen', Object.keys(actorCounts).length, 50),
     A('✨', '100 Actors Seen', Object.keys(actorCounts).length, 100),
+    A('✨', '200 Actors Seen', Object.keys(actorCounts).length, 200),
     A('🎤', 'Actor Loyalist', maxActor, 5),
     A('📣', 'Superfan', maxActor, 10),
+    A('🤜', 'Dynamic Duo', maxDuo, 3),
 
-    /* ===== World Cinema (10) ===== */
+    /* ===== World Cinema (16) ===== */
     A('🧭', '10 Countries', uniqueCountries, 10),
     A('🌏', '20 Countries', uniqueCountries, 20),
     A('🗺️', '5 Languages', uniqueLangs, 5),
     A('💬', '10 Languages', uniqueLangs, 10),
+    A('🗣️', 'Polyglot', uniqueLangs, 15),
     A('🥥', 'Mollywood Fan', industry('Mollywood'), 10),
     A('🎺', 'Kollywood Fan', industry('Kollywood'), 10),
     A('🌶️', 'Tollywood Fan', industry('Tollywood'), 10),
     A('💃', 'Bollywood Fan', industry('Bollywood'), 10),
+    A('🌻', 'Sandalwood Fan', industry('Sandalwood'), 5),
     A('🛕', 'Indian Cinema Tour', indianIndustries, 4),
+    A('🇮🇳', 'All 5 Indian Woods', indianIndustries, 5),
+    A('🇬🇧', 'British Cinema', ukCount, 5),
+    A('🇺🇸', 'Hollywood Regular', usCount, 25),
     A('🔤', 'Subtitle Reader', nonEnglish, 10),
+    A('💬', 'Subtitle Devotee', nonEnglish, 50),
 
-    /* ===== Eras & Runtime (11) ===== */
+    /* ===== Eras & Runtime (17) ===== */
     A('🎩', 'Classic Cinema', watched.filter(m => yr(m) && yr(m) < 1980).length, 10),
     A('🕰️', 'Golden Age', watched.filter(m => yr(m) && yr(m) < 1960).length, 5),
     A('🔇', 'Silent Era', watched.filter(m => yr(m) && yr(m) < 1930).length, 1),
     A('🧬', 'Decade Hopper', decades, 5),
+    A('🌐', 'Century Club', centuries, 2),
+    A('📼', '80s Throwback', watched.filter(m => yr(m) && yr(m) >= 1980 && yr(m) < 1990).length, 5),
     A('📟', '90s Kid', watched.filter(m => yr(m) && yr(m) >= 1990 && yr(m) < 2000).length, 10),
+    A('💿', '2000s Nostalgia', watched.filter(m => yr(m) && yr(m) >= 2000 && yr(m) < 2010).length, 10),
+    A('📱', '2010s Decade', watched.filter(m => yr(m) && yr(m) >= 2010 && yr(m) < 2020).length, 20),
+    A('🔮', '2020s Modern', watched.filter(m => yr(m) && yr(m) >= 2020 && yr(m) < 2030).length, 25),
     A('🆕', 'Fresh Release', watched.filter(m => yr(m) && m.watchDate && yr(m) === Number(String(m.watchDate).slice(0, 4))).length, 10),
     A('🏔️', 'Long Haul', watched.filter(m => mins(m) >= 180).length, 5),
     A('🐘', 'Epic Endurance', watched.filter(m => mins(m) >= 240).length, 1),
     A('⚡', 'Short & Sweet', watched.filter(m => mins(m) > 0 && mins(m) <= 90).length, 10),
     A('⌛', '100 Hours Watched', totalHours, 100),
     A('🌌', '500 Hours Watched', totalHours, 500),
+    A('⏱️', '1000 Hours Watched', totalHours, 1000),
 
-    /* ===== Platforms, Notes & Organizing (11) ===== */
+    /* ===== Platforms, Notes & Organizing (14) ===== */
     A('🎦', 'Theater Goer', on('theat'), 10),
     A('🏟️', 'Big Screen Regular', on('theat'), 25),
     A('🔴', 'Netflix Regular', on('netflix'), 25),
     A('🔵', 'Prime Regular', on('prime'), 25),
+    A('📺', 'TV Couch Potato', tvCount, 10),
     A('🔀', 'Platform Hopper', platforms, 5),
     A('🗒️', 'Note Taker', noted, 10),
+    A('📓', 'Diary Dedicated', noted, 50),
     A('🖋️', 'Wordsmith', longNotes, 5),
     A('📂', 'Tag Master', taggedCount, 25),
+    A('🏷️', 'Tag Collector', uniqueTags, 10),
     A('🗃️', 'Curator', uniqueTags, 5),
     A('💖', '10 Favorites', favs, 10),
     A('💝', '25 Favorites', favs, 25),
@@ -3566,10 +3650,18 @@ function renderStats(){
       <button class="data-btn" id="newChallengeBtn">+ New Challenge</button>
     </div>
 
-    <div class="section-label">Achievements</div>
-    <div class="badge-grid">
+    <div class="ach-header">
+      <div class="section-label">Achievements</div>
+      <div class="ach-count">${achievements.filter(a=>a.unlocked).length} / ${achievements.length} unlocked</div>
+    </div>
+    <div class="ach-filters">
+      <button class="ach-filter-btn active" data-achfilter="all">All (${achievements.length})</button>
+      <button class="ach-filter-btn" data-achfilter="unlocked">Unlocked (${achievements.filter(a=>a.unlocked).length})</button>
+      <button class="ach-filter-btn" data-achfilter="locked">Locked (${achievements.filter(a=>!a.unlocked).length})</button>
+    </div>
+    <div class="badge-grid" id="achGrid">
       ${achievements.map(a => `
-        <div class="achievement ${a.unlocked?'unlocked':''} ${newlyUnlocked.some(n=>n.label===a.label)?'flip-reveal':''}">
+        <div class="achievement ${a.unlocked?'unlocked':''} ${newlyUnlocked.some(n=>n.label===a.label)?'flip-reveal':''}" data-unlocked="${a.unlocked ? '1' : '0'}">
           <div class="a-icon">${a.icon}</div>
           <div class="a-label">${escapeHtml(a.label)}</div>
           <div class="a-progress">${a.current}/${a.target}</div>
@@ -3643,6 +3735,16 @@ function renderStats(){
   document.getElementById('exportCsvBtn').addEventListener('click', () => { trackEvent('csvExports'); exportCsv(); });
   statsView.querySelectorAll('[data-delch]').forEach(el => {
     el.addEventListener('click', async () => { if(await customConfirm('Remove this challenge?')) removeChallenge(el.dataset.delch); });
+  });
+  statsView.querySelectorAll('[data-achfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.achfilter;
+      statsView.querySelectorAll('[data-achfilter]').forEach(b => b.classList.toggle('active', b === btn));
+      statsView.querySelectorAll('#achGrid .achievement').forEach(card => {
+        const u = card.dataset.unlocked === '1';
+        card.style.display = (f === 'all' || (f === 'unlocked' && u) || (f === 'locked' && !u)) ? '' : 'none';
+      });
+    });
   });
   // Click stat cards to navigate
   const statCards = statsView.querySelectorAll('.stat-card');

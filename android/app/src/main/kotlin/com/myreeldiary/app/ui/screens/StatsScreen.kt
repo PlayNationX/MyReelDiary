@@ -62,6 +62,8 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
     val moviesMap by viewModel.moviesMap.collectAsState()
     val challengesMap by viewModel.challengesMap.collectAsState()
     var showNewChallenge by remember { mutableStateOf(false) }
+    var achFilter by remember { mutableStateOf("all") }
+    var exportTick by remember { mutableStateOf(0) }
 
     val all = remember(moviesMap) { moviesMap.values.toList() }
     val watched = remember(all) { all.filter { (it.status.ifBlank { "watched" }) == "watched" } }
@@ -74,7 +76,15 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
     val watchlistCount = remember(all) { all.count { it.status == "want" } }
     val monthly = remember(watched) { viewModel.computeMonthlyCount(watched) }
     val streak = remember(watched) { viewModel.computeDailyStreak(watched) }
-    val achievements = remember(all) { viewModel.computeAchievements(all) }
+    val achievements = remember(all, challengesMap, exportTick) { viewModel.computeAchievements(all, challengesMap) }
+    val unlockedCount = remember(achievements) { achievements.count { it.unlocked } }
+    val filteredAchievements = remember(achievements, achFilter) {
+        when (achFilter) {
+            "unlocked" -> achievements.filter { it.unlocked }
+            "locked" -> achievements.filter { !it.unlocked }
+            else -> achievements
+        }
+    }
 
     val ratingBuckets = remember(watched) {
         val b = IntArray(11)
@@ -269,9 +279,50 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
 
         // Achievements
         item {
-            SectionDividerLabel("Achievements")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(modifier = Modifier.weight(1f)) {
+                    SectionDividerLabel("Achievements")
+                }
+                Text(
+                    "$unlockedCount / ${achievements.size} unlocked",
+                    color = c.brassLight,
+                    fontSize = 11.sp,
+                    fontFamily = FontFamily.Monospace,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                listOf(
+                    "all" to "All (${achievements.size})",
+                    "unlocked" to "Unlocked ($unlockedCount)",
+                    "locked" to "Locked (${achievements.size - unlockedCount})"
+                ).forEach { (key, label) ->
+                    val selected = achFilter == key
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(if (selected) c.brass else c.cardTop)
+                            .border(1.dp, if (selected) c.brassLight else c.border, RoundedCornerShape(999.dp))
+                            .clickable { achFilter = key }
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            label,
+                            color = if (selected) c.inkOnBrass else c.textDim,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                achievements.chunked(3).forEach { rowItems ->
+                filteredAchievements.chunked(3).forEach { rowItems ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         rowItems.forEach { a ->
                             Column(
@@ -360,6 +411,7 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                 OutlinedButton(
                     onClick = {
                         val file = viewModel.exportCsvFile()
+                        exportTick++
                         val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", file)
                         val share = Intent(Intent.ACTION_SEND).apply {
                             type = "text/csv"
