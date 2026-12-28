@@ -8,6 +8,13 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -67,6 +74,7 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -95,6 +103,7 @@ import com.myreeldiary.app.ui.components.MoviePosterGridCard
 import com.myreeldiary.app.ui.components.MovieTicketStubCard
 import com.myreeldiary.app.ui.components.MovieTimelineRow
 import com.myreeldiary.app.ui.components.PinLockOverlay
+import com.myreeldiary.app.ui.components.ProjectorReelIndicator
 import com.myreeldiary.app.ui.components.SectionDividerLabel
 import com.myreeldiary.app.ui.components.SyncStatusDot
 import com.myreeldiary.app.ui.screens.AddEditMovieSheet
@@ -175,7 +184,12 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            MyReelDiaryTheme(mode = themeMode) {
+            Crossfade(
+                targetState = themeMode,
+                animationSpec = tween(durationMillis = 420),
+                label = "themeCrossfade"
+            ) { currentTheme ->
+            MyReelDiaryTheme(mode = currentTheme) {
                 if (settingUpPin) {
                     PinLockOverlay(
                         mode = "setup",
@@ -212,6 +226,7 @@ class MainActivity : AppCompatActivity() {
                         onSetupPin = { settingUpPin = true }
                     )
                 }
+            }
             }
         }
     }
@@ -252,6 +267,12 @@ private fun MyReelDiaryApp(
 
     val allTags = remember(moviesMap) {
         moviesMap.values.flatMap { it.tags }.toSortedSet()
+    }
+    val serialMap = remember(moviesMap) {
+        moviesMap.entries
+            .sortedWith(compareBy<Map.Entry<String, com.myreeldiary.app.data.MovieRecord>> { it.value.createdAt }.thenBy { it.key })
+            .mapIndexed { idx, entry -> entry.key to "#${(idx + 1).toString().padStart(4, '0')}" }
+            .toMap()
     }
 
     LaunchedEffect(message) {
@@ -467,18 +488,41 @@ private fun MyReelDiaryApp(
                         Spacer(Modifier.height(10.dp))
                     }
 
-                    // Content list with Pull-to-refresh
+                    // Content list with Projector-Reel Pull-to-refresh (#20) & Film-Gate entrance (#16)
+                    val pullState = rememberPullToRefreshState()
                     PullToRefreshBox(
                         isRefreshing = isRefreshing,
+                        state = pullState,
                         onRefresh = { viewModel.syncFromGitHub(silent = false) },
+                        indicator = {
+                            if (isRefreshing || pullState.distanceFraction > 0.05f) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopCenter)
+                                        .padding(top = 8.dp)
+                                ) {
+                                    ProjectorReelIndicator(
+                                        isRefreshing = isRefreshing,
+                                        pullFraction = pullState.distanceFraction
+                                    )
+                                }
+                            }
+                        },
                         modifier = Modifier.weight(1f).fillMaxWidth()
                     ) {
-                        if (filteredMovies.isEmpty()) {
+                        AnimatedContent(
+                            targetState = Triple(selectedTab, viewMode, filteredMovies.isEmpty()),
+                            transitionSpec = {
+                                (fadeIn(tween(240)) + slideInVertically(tween(260)) { it / 18 }) togetherWith fadeOut(tween(150))
+                            },
+                            label = "filmGate"
+                        ) { (_, mode, isEmpty) ->
+                        if (isEmpty) {
                             LazyColumn(modifier = Modifier.fillMaxSize()) {
                                 item { EmptyMoviesState("Tap the + button to log a movie.") }
                             }
                         } else {
-                            when (viewMode) {
+                            when (mode) {
                                 ViewMode.LIST -> LazyColumn(
                                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
                                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -488,8 +532,10 @@ private fun MyReelDiaryApp(
                                         MovieTicketStubCard(
                                             item = item,
                                             ratingDisplay = ratingDisplay,
+                                            serialNumber = serialMap[item.id].orEmpty(),
                                             onClick = { viewModel.openEdit(item) },
-                                            onSwipeDelete = { viewModel.deleteMovie(item) }
+                                            onSwipeDelete = { viewModel.deleteMovie(item) },
+                                            modifier = Modifier.animateItem()
                                         )
                                     }
                                 }
@@ -536,6 +582,7 @@ private fun MyReelDiaryApp(
                                 }
                             }
                         }
+                        }
                     }
                 } else {
                     StatsScreen(viewModel = viewModel, modifier = Modifier.weight(1f).fillMaxWidth())
@@ -548,6 +595,7 @@ private fun MyReelDiaryApp(
         AddEditMovieSheet(
             viewModel = viewModel,
             editingItem = editingItem,
+            serialNumber = editingItem?.let { serialMap[it.id] } ?: "#${(moviesMap.size + 1).toString().padStart(4, '0')}",
             onDismiss = { viewModel.closeAddEdit() }
         )
     }

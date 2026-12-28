@@ -1,6 +1,12 @@
 package com.myreeldiary.app.ui.screens
 
 import android.content.Intent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -31,8 +38,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -40,6 +49,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -48,11 +59,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import com.myreeldiary.app.data.AchievementInfo
 import com.myreeldiary.app.data.AppTab
 import com.myreeldiary.app.ui.MainViewModel
+import com.myreeldiary.app.ui.components.AchievementMarqueeBanner
+import com.myreeldiary.app.ui.components.FlipCounterFloat
+import com.myreeldiary.app.ui.components.FlipCounterInt
+import com.myreeldiary.app.ui.components.GoldenConfettiOverlay
 import com.myreeldiary.app.ui.components.SectionDividerLabel
+import com.myreeldiary.app.ui.components.foilShimmer
 import com.myreeldiary.app.ui.theme.LocalReelColors
+import kotlinx.coroutines.delay
 import java.time.LocalDate
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 @Composable
@@ -62,12 +81,16 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
     val moviesMap by viewModel.moviesMap.collectAsState()
     val challengesMap by viewModel.challengesMap.collectAsState()
     var showNewChallenge by remember { mutableStateOf(false) }
+    var showEditGoal by remember { mutableStateOf(false) }
     var achFilter by remember { mutableStateOf("all") }
     var exportTick by remember { mutableStateOf(0) }
+    var marqueeBadges by remember { mutableStateOf<List<AchievementInfo>>(emptyList()) }
+    var confettiTrigger by remember { mutableIntStateOf(0) }
 
     val all = remember(moviesMap) { moviesMap.values.toList() }
     val watched = remember(all) { all.filter { (it.status.ifBlank { "watched" }) == "watched" } }
     val thisYear = LocalDate.now().year
+    var annualGoal by remember(thisYear) { mutableIntStateOf(viewModel.prefs.getAnnualWatchGoal(thisYear)) }
     val watchedThisYear = remember(watched) { watched.count { it.watchDate?.startsWith(thisYear.toString()) == true } }
     val avgRating = remember(watched) {
         val rated = watched.mapNotNull { it.myRating }
@@ -78,6 +101,18 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
     val streak = remember(watched) { viewModel.computeDailyStreak(watched) }
     val achievements = remember(all, challengesMap, exportTick) { viewModel.computeAchievements(all, challengesMap) }
     val unlockedCount = remember(achievements) { achievements.count { it.unlocked } }
+
+    LaunchedEffect(achievements) {
+        val seen = viewModel.prefs.seenAchievements
+        val newlyUnlocked = achievements.filter { it.unlocked && it.label !in seen }
+        if (newlyUnlocked.isNotEmpty()) {
+            viewModel.prefs.seenAchievements = achievements.filter { it.unlocked }.map { it.label }.toSet()
+            marqueeBadges = newlyUnlocked
+            confettiTrigger++
+            delay(4500)
+            marqueeBadges = emptyList()
+        }
+    }
     val filteredAchievements = remember(achievements, achFilter) {
         when (achFilter) {
             "unlocked" -> achievements.filter { it.unlocked }
@@ -113,8 +148,9 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
             .entries.sortedByDescending { it.key }.take(6)
     }
 
+    Box(modifier = modifier) {
     LazyColumn(
-        modifier = modifier.padding(horizontal = 16.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // Monthly + Streak Hero Card
@@ -128,10 +164,8 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                     .padding(18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = monthly.toString(),
-                    fontFamily = FontFamily.Serif,
-                    fontWeight = FontWeight.Bold,
+                FlipCounterInt(
+                    target = monthly,
                     fontSize = 38.sp,
                     color = c.brassLight
                 )
@@ -147,19 +181,21 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = "${if (streak.current > 0) "🔥" else "💤"} ${streak.current}",
+                        FlipCounterInt(
+                            target = streak.current,
+                            prefix = if (streak.current > 0) "🔥 " else "💤 ",
                             fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.SansSerif,
                             color = c.textPrimary
                         )
                         Text("Day streak", fontSize = 11.sp, color = c.textDim)
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = "🏅 ${streak.best}",
+                        FlipCounterInt(
+                            target = streak.best,
+                            prefix = "🏅 ",
                             fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.SansSerif,
                             color = c.textPrimary
                         )
                         Text("Best streak", fontSize = 11.sp, color = c.textDim)
@@ -194,16 +230,98 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
             }
         }
 
-        // 4 Stat Cards
+        // 4 Stat Cards + Annual Watch Goal Ring
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    StatCard(watched.size.toString(), "Movies Watched", Modifier.weight(1f)) { viewModel.selectTab(AppTab.WATCHED) }
-                    StatCard("%.1f".format(avgRating), "Avg. Your Rating", Modifier.weight(1f)) {}
+                    StatCardFlip(watched.size, "Movies Watched", Modifier.weight(1f)) { viewModel.selectTab(AppTab.WATCHED) }
+                    StatCardFlipFloat(avgRating, "Avg. Your Rating", Modifier.weight(1f)) {}
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    StatCard(watchedThisYear.toString(), "Watched in $thisYear", Modifier.weight(1f)) { viewModel.selectTab(AppTab.WATCHED) }
-                    StatCard(watchlistCount.toString(), "On Watchlist", Modifier.weight(1f)) { viewModel.selectTab(AppTab.WANT) }
+                    StatCardFlip(watchedThisYear, "Watched in $thisYear", Modifier.weight(1f)) { viewModel.selectTab(AppTab.WATCHED) }
+                    StatCardFlip(watchlistCount, "On Watchlist", Modifier.weight(1f)) { viewModel.selectTab(AppTab.WANT) }
+                }
+
+                // #2 Annual Watch Goal Ring
+                val today = LocalDate.now()
+                val daysInYear = today.lengthOfYear()
+                val dayOfYear = today.dayOfYear.coerceIn(1, daysInYear)
+                val daysLeft = (daysInYear - dayOfYear).coerceAtLeast(0)
+                val expected = (annualGoal * dayOfYear.toDouble()) / daysInYear.toDouble()
+                val diff = (watchedThisYear - expected).roundToInt()
+                val remaining = (annualGoal - watchedThisYear).coerceAtLeast(0)
+                val pct = (watchedThisYear.toFloat() / annualGoal.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                val paceMsg = when {
+                    remaining == 0 -> "Goal complete! +${watchedThisYear - annualGoal} bonus film${if (watchedThisYear - annualGoal == 1) "" else "s"}"
+                    diff > 0 -> "$diff movie${if (diff == 1) "" else "s"} ahead of schedule"
+                    diff == 0 -> "Right on schedule!"
+                    else -> "${abs(diff)} movie${if (abs(diff) == 1) "" else "s"} behind pace"
+                }
+                val paceSub = when {
+                    remaining == 0 -> "You hit $annualGoal films in $thisYear"
+                    daysLeft > 0 -> {
+                        val every = (daysLeft.toDouble() / remaining.toDouble()).roundToInt().coerceAtLeast(1)
+                        "Watch 1 every $every day${if (every == 1) "" else "s"} ($remaining left)"
+                    }
+                    else -> "$remaining left in $thisYear"
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Brush.linearGradient(listOf(c.cardTop, c.cardBottom)))
+                        .border(1.dp, c.border, RoundedCornerShape(16.dp))
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Box(modifier = Modifier.size(88.dp), contentAlignment = Alignment.Center) {
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val stroke = 8.dp.toPx()
+                            drawArc(
+                                color = c.border.copy(alpha = 0.5f),
+                                startAngle = -90f,
+                                sweepAngle = 360f,
+                                useCenter = false,
+                                style = Stroke(width = stroke, cap = StrokeCap.Round)
+                            )
+                            drawArc(
+                                brush = Brush.sweepGradient(listOf(c.brass, c.brassLight, c.brassDark, c.brass)),
+                                startAngle = -90f,
+                                sweepAngle = 360f * pct,
+                                useCenter = false,
+                                style = Stroke(width = stroke, cap = StrokeCap.Round)
+                            )
+                        }
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            FlipCounterInt(target = watchedThisYear, fontSize = 18.sp, color = c.brassLight)
+                            Text("of $annualGoal", fontSize = 9.sp, fontFamily = FontFamily.Monospace, color = c.textDim)
+                        }
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            "$thisYear WATCH GOAL · ${(pct * 100).roundToInt()}%",
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 10.sp,
+                            letterSpacing = 0.8.sp,
+                            color = c.brass
+                        )
+                        Spacer(Modifier.height(3.dp))
+                        Text(paceMsg, color = c.textPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text(paceSub, color = c.textDim, fontSize = 11.sp)
+                        Spacer(Modifier.height(6.dp))
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(c.brass.copy(alpha = 0.16f))
+                                .border(1.dp, c.brass.copy(alpha = 0.5f), RoundedCornerShape(999.dp))
+                                .clickable { showEditGoal = true }
+                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                        ) {
+                            Text("Edit Goal", color = c.brassLight, fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
                 }
             }
         }
@@ -331,6 +449,7 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(if (a.unlocked) c.brassDark.copy(alpha = 0.25f) else c.cardTop)
                                     .border(1.dp, if (a.unlocked) c.brass else c.border, RoundedCornerShape(12.dp))
+                                    .foilShimmer(a.unlocked)
                                     .padding(vertical = 10.dp, horizontal = 6.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
@@ -439,6 +558,54 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
         }
     }
 
+    // #19 Golden confetti burst & slide-in achievement marquee banner
+    GoldenConfettiOverlay(trigger = confettiTrigger)
+    AnimatedVisibility(
+        visible = marqueeBadges.isNotEmpty(),
+        enter = slideInVertically { -it } + fadeIn(),
+        exit = slideOutVertically { -it } + fadeOut(),
+        modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp, start = 16.dp, end = 16.dp)
+    ) {
+        AchievementMarqueeBanner(
+            newlyUnlocked = marqueeBadges,
+            onDismiss = { marqueeBadges = emptyList() }
+        )
+    }
+    }
+
+    if (showEditGoal) {
+        var goalText by remember { mutableStateOf(annualGoal.toString()) }
+        AlertDialog(
+            onDismissRequest = { showEditGoal = false },
+            containerColor = c.cardTop,
+            title = { Text("$thisYear Watch Goal", color = c.brassLight, fontFamily = FontFamily.Serif) },
+            text = {
+                OutlinedTextField(
+                    value = goalText,
+                    onValueChange = { goalText = it.filter(Char::isDigit) },
+                    label = { Text("Target movies") },
+                    singleLine = true
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val parsed = goalText.toIntOrNull()?.coerceIn(1, 2000)
+                        if (parsed != null) {
+                            annualGoal = parsed
+                            viewModel.prefs.setAnnualWatchGoal(thisYear, parsed)
+                        }
+                        showEditGoal = false
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = c.brass, contentColor = c.inkOnBrass)
+                ) { Text("Save") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showEditGoal = false }) { Text("Cancel", color = c.textDim) }
+            }
+        )
+    }
+
     if (showNewChallenge) {
         var label by remember { mutableStateOf("") }
         var value by remember { mutableStateOf("") }
@@ -490,7 +657,7 @@ fun StatsScreen(viewModel: MainViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun StatCard(value: String, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun StatCardFlip(value: Int, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val c = LocalReelColors.current
     Column(
         modifier = modifier
@@ -501,7 +668,25 @@ private fun StatCard(value: String, label: String, modifier: Modifier = Modifier
             .padding(vertical = 16.dp, horizontal = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(value, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 28.sp, color = c.brassLight)
+        FlipCounterInt(target = value, fontSize = 28.sp, color = c.brassLight)
+        Spacer(Modifier.height(2.dp))
+        Text(label.uppercase(), fontSize = 10.sp, color = c.textDim, letterSpacing = 0.5.sp, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun StatCardFlipFloat(value: Double, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val c = LocalReelColors.current
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(Brush.linearGradient(listOf(c.cardTop, c.cardBottom)))
+            .border(1.dp, c.border, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 16.dp, horizontal = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        FlipCounterFloat(target = value, decimals = 1, fontSize = 28.sp, color = c.brassLight)
         Spacer(Modifier.height(2.dp))
         Text(label.uppercase(), fontSize = 10.sp, color = c.textDim, letterSpacing = 0.5.sp, textAlign = TextAlign.Center)
     }

@@ -169,6 +169,81 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.2), 0 2px 6px rgba(0,0,0,0.3);
     border: 1px solid #E8C84A; position: relative; overflow: hidden;
   }
+  /* #9 Perforated ticket-stub notches, dashed tear line & serial */
+  .stub .stub-tear{
+    position: relative; align-self: stretch; width: 0;
+    border-left: 1.5px dashed rgba(201,162,39,0.38);
+    margin: 12px 10px 12px 2px; z-index: 2; flex-shrink: 0;
+  }
+  .stub .stub-tear::before, .stub .stub-tear::after{
+    content: ""; position: absolute; left: -6px; width: 11px; height: 11px;
+    border-radius: 50%; background: #140D06;
+    box-shadow: inset 0 0 0 1px rgba(92,58,36,0.75);
+  }
+  .stub .stub-tear::before{ top: -18px; }
+  .stub .stub-tear::after{ bottom: -18px; }
+  .stub .stub-serial{
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px;
+    color: rgba(201,162,39,0.68); margin-top: 5px; display: block;
+  }
+  body[data-theme="light"] .stub .stub-tear::before,
+  body[data-theme="light"] .stub .stub-tear::after{ background: #F0E6D8; }
+  body[data-theme="oled"] .stub .stub-tear::before,
+  body[data-theme="oled"] .stub .stub-tear::after{ background: #000000; }
+  body[data-theme="burgundy"] .stub .stub-tear::before,
+  body[data-theme="burgundy"] .stub .stub-tear::after{ background: #121124; }
+  /* #2 Annual Watch Goal Ring */
+  .goal-card{
+    background: linear-gradient(135deg, #2A1A0F 0%, #1C1208 100%);
+    border: 1px solid #5C3A24; border-radius: var(--radius-lg); padding: 16px 18px;
+    margin-bottom: 18px; display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .goal-ring-wrap{ position: relative; width: 94px; height: 94px; flex-shrink: 0; }
+  .goal-ring-wrap svg{ width: 94px; height: 94px; transform: rotate(-90deg); }
+  .goal-ring-center{
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .goal-ring-center .gr-val{ font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--brass-light); line-height: 1; }
+  .goal-ring-center .gr-sub{ font-family: var(--font-mono); font-size: 9px; color: var(--paper-dim); margin-top: 2px; }
+  .goal-info{ flex: 1; min-width: 0; }
+  .goal-info .gt-title{ font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--brass); }
+  .goal-info .gt-pace{ font-size: 13.5px; font-weight: 600; color: var(--paper-aged); margin-top: 4px; line-height: 1.3; }
+  .goal-info .gt-sub{ font-size: 11px; color: var(--paper-dim); margin-top: 3px; }
+  .goal-edit-btn{
+    margin-top: 8px; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    cursor: pointer; background: rgba(201,162,39,0.14); color: var(--brass-light);
+    border: 1px solid rgba(201,162,39,0.45);
+  }
+  /* #19 Achievement Marquee Banner + Foil Shimmer */
+  .ach-marquee{
+    position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; z-index: 60;
+    transform: translate(-50%, -140%); opacity: 0; pointer-events: none;
+    display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 28px);
+    padding: 10px 16px; border-radius: 14px;
+    background: linear-gradient(135deg, #3D2617 0%, #1C1208 100%);
+    border: 1.5px solid #E8C84A;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.6), 0 0 18px rgba(201,162,39,0.35);
+    transition: transform 0.45s cubic-bezier(.22,1.2,.36,1), opacity 0.35s ease;
+  }
+  .ach-marquee.show{ transform: translate(-50%, 0); opacity: 1; pointer-events: auto; cursor: pointer; }
+  .ach-marquee .am-icon{ font-size: 24px; }
+  .ach-marquee .am-kicker{ font-family: var(--font-mono); font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: #E8C84A; }
+  .ach-marquee .am-title{ font-size: 13.5px; font-weight: 700; color: #F5E6D3; }
+  @keyframes foilSheen{
+    0%{ background-position: -140% 0; }
+    100%{ background-position: 240% 0; }
+  }
+  .achievement.unlocked{
+    position: relative; overflow: hidden;
+  }
+  .achievement.unlocked::after{
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,232,140,0.18) 48%, rgba(255,255,255,0.12) 52%, transparent 70%);
+    background-size: 220% 100%;
+    animation: foilSheen 5.5s ease-in-out infinite;
+  }
   .ticket-rating::before{
     content: ""; position: absolute; top: 0; left: 0; right: 0; height: 40%;
     background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 100%);
@@ -1530,6 +1605,7 @@
 
     <div class="btn-row">
       <button class="btn-secondary btn-danger" id="deleteBtn" style="display:none;">Delete</button>
+      <button class="btn-secondary" id="shareTicketBtn" style="display:none;">Share Ticket</button>
       <button class="btn-secondary" id="copyLinkBtn" style="display:none;">Copy Link</button>
       <button class="btn-secondary" id="cancelBtn">Cancel</button>
     </div>
@@ -1798,7 +1874,7 @@ const firebaseConfig = {
   appId: "1:993040866121:web:97976fc5d1d2c2de11d898"
 };
 
-const APP_BUILD = 19; // bump this on every deploy; watchdog below reloads stale tabs
+const APP_BUILD = 20; // bump this on every deploy; watchdog below reloads stale tabs
 
 /* TMDb API — primary search source (best coverage of Indian regional cinema: Hindi, Tamil,
    Malayalam, Telugu, etc.). Free at https://www.themoviedb.org/settings/api */
@@ -2882,6 +2958,12 @@ function render(){
     return;
   }
 
+  // Precompute deterministic vintage serial numbers (#0001..#NNNN) by createdAt
+  const serialMap = {};
+  Object.entries(movies)
+    .sort((a,b) => ((a[1].createdAt||0) - (b[1].createdAt||0)) || a[0].localeCompare(b[0]))
+    .forEach(([id], idx) => { serialMap[id] = '#' + String(idx + 1).padStart(4, '0'); });
+
   listView.innerHTML = arr.map(m => {
     const posterStyle = m.poster ? `style="background-image:url('${escapeHtml(m.poster)}')"` : '';
     const posterFallback = m.poster ? '' : (m.title ? m.title[0].toUpperCase() : '?');
@@ -2896,7 +2978,9 @@ function render(){
       m.rtRating ? `🍅 ${m.rtRating}` : '',
       m.metacriticRating ? `Ⓜ️ ${m.metacriticRating}` : ''
     ].filter(Boolean).join(' ');
+    const serial = serialMap[m.id] || '#0001';
     const ratingBlock = m.status === 'watched' && m.myRating ? `
+      <div class="stub-tear"></div>
       <div class="ticket-rating">
         ${renderRatingDisplay(m.myRating, m.imdbRating, extraScores)}
       </div>` : '';
@@ -2916,6 +3000,7 @@ function render(){
             </div>
             <div class="meta">${industryChip}${genres}${tagChips}${m.director ? `<span>${escapeHtml(m.director)}</span>`:''}</div>
             ${m.notes ? `<div class="notes" data-notes-toggle="1">“${escapeHtml(m.notes)}”</div>` : ''}
+            <span class="stub-serial">STUB ${serial}${m.watchDate ? ` · ${escapeHtml(m.watchDate.slice(0,10))}` : ''}</span>
           </div>
           ${ratingBlock}
         </div>
@@ -3579,14 +3664,41 @@ function renderStats(){
   // const ringProgress = streak === 0 ? 0 : (((streak - 1) % 4) + 1) / 4;
   // const ringOffset = ringCirc * (1 - ringProgress);
 
-  // Detect newly unlocked achievements (for confetti)
+  // Detect newly unlocked achievements (for marquee banner + golden confetti)
   let seenAchievements = [];
   try{ seenAchievements = JSON.parse(localStorage.getItem('myreeldiary_seen_achievements') || '[]'); }catch(e){}
   const newlyUnlocked = achievements.filter(a => a.unlocked && !seenAchievements.includes(a.label));
   if(newlyUnlocked.length){
     localStorage.setItem('myreeldiary_seen_achievements', JSON.stringify(achievements.filter(a=>a.unlocked).map(a=>a.label)));
-    setTimeout(fireConfetti, 300);
+    setTimeout(fireConfetti, 250);
+    setTimeout(() => showAchievementMarquee(newlyUnlocked), 200);
   }
+
+  // Annual Watch Goal Ring math
+  const goalKey = `myreeldiary_annual_goal_${thisYear}`;
+  let annualGoal = 100;
+  try{ const saved = parseInt(localStorage.getItem(goalKey), 10); if(saved > 0) annualGoal = saved; }catch(e){}
+  const nowDate = new Date();
+  const yearStart = new Date(thisYear, 0, 1);
+  const yearEnd = new Date(thisYear, 11, 31);
+  const daysInYear = Math.round((yearEnd - yearStart) / 86400000) + 1;
+  const dayOfYear = Math.max(1, Math.min(daysInYear, Math.floor((nowDate - yearStart) / 86400000) + 1));
+  const daysLeft = Math.max(0, daysInYear - dayOfYear);
+  const expectedByNow = (annualGoal * dayOfYear) / daysInYear;
+  const paceDiff = Math.round(watchedThisYear - expectedByNow);
+  const remaining = Math.max(0, annualGoal - watchedThisYear);
+  const goalPct = Math.min(1, watchedThisYear / Math.max(1, annualGoal));
+  const goalR = 39, goalCirc = 2 * Math.PI * goalR, goalOffset = goalCirc * (1 - goalPct);
+  const paceMsg = remaining === 0
+    ? `Goal complete! +${watchedThisYear - annualGoal} bonus film${watchedThisYear - annualGoal === 1 ? '' : 's'}`
+    : paceDiff > 0 ? `${paceDiff} movie${paceDiff === 1 ? '' : 's'} ahead of schedule`
+    : paceDiff === 0 ? 'Right on schedule!'
+    : `${Math.abs(paceDiff)} movie${Math.abs(paceDiff) === 1 ? '' : 's'} behind pace`;
+  const paceSub = remaining === 0
+    ? `You hit ${annualGoal} films in ${thisYear}`
+    : daysLeft > 0
+      ? `Watch 1 every ${Math.max(1, Math.round(daysLeft / remaining))} day${Math.max(1, Math.round(daysLeft / remaining)) === 1 ? '' : 's'} (${remaining} left)`
+      : `${remaining} left in ${thisYear}`;
 
   // On This Day
   const today = new Date();
@@ -3637,6 +3749,31 @@ function renderStats(){
       <div class="stat-card"><div class="val" id="statValAvg">0.0</div><div class="lbl">Avg. Your Rating</div></div>
       <div class="stat-card"><div class="val" id="statValYear">0</div><div class="lbl">Watched in ${thisYear}</div></div>
       <div class="stat-card"><div class="val" id="statValWatchlist">0</div><div class="lbl">On Watchlist</div></div>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-ring-wrap">
+        <svg viewBox="0 0 94 94">
+          <circle cx="47" cy="47" r="${goalR}" fill="none" stroke="rgba(92,58,36,0.55)" stroke-width="8"/>
+          <circle cx="47" cy="47" r="${goalR}" fill="none" stroke="url(#goalBrassGrad)" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="${goalCirc.toFixed(1)}" stroke-dashoffset="${goalOffset.toFixed(1)}"/>
+          <defs>
+            <linearGradient id="goalBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E8C84A"/><stop offset="100%" stop-color="#9F7A14"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="goal-ring-center">
+          <div class="gr-val">${watchedThisYear}</div>
+          <div class="gr-sub">of ${annualGoal}</div>
+        </div>
+      </div>
+      <div class="goal-info">
+        <div class="gt-title">${thisYear} Watch Goal · ${Math.round(goalPct * 100)}%</div>
+        <div class="gt-pace">${paceMsg}</div>
+        <div class="gt-sub">${paceSub}</div>
+        <button class="goal-edit-btn" id="editAnnualGoalBtn">Edit Goal</button>
+      </div>
     </div>
 
     <div class="section-label">Challenges</div>
@@ -3733,6 +3870,20 @@ function renderStats(){
   document.getElementById('collageBtn').addEventListener('click', () => openCollageModal(watched));
   document.getElementById('importCsvBtn').addEventListener('click', () => document.getElementById('csvFileInput').click());
   document.getElementById('exportCsvBtn').addEventListener('click', () => { trackEvent('csvExports'); exportCsv(); });
+  const editGoalBtn = document.getElementById('editAnnualGoalBtn');
+  if(editGoalBtn){
+    editGoalBtn.addEventListener('click', () => {
+      const val = prompt(`Set your ${thisYear} watch goal (movies):`, String(annualGoal));
+      if(val === null) return;
+      const parsed = parseInt(val, 10);
+      if(parsed > 0 && parsed <= 2000){
+        localStorage.setItem(goalKey, String(parsed));
+        renderStats();
+      } else {
+        showToast('Enter a number between 1 and 2000');
+      }
+    });
+  }
   statsView.querySelectorAll('[data-delch]').forEach(el => {
     el.addEventListener('click', async () => { if(await customConfirm('Remove this challenge?')) removeChallenge(el.dataset.delch); });
   });
@@ -3904,6 +4055,7 @@ const ratingField = document.getElementById('ratingField');
 const dateField = document.getElementById('dateField');
 const deleteBtn = document.getElementById('deleteBtn');
 const copyLinkBtn = document.getElementById('copyLinkBtn');
+const shareTicketBtn = document.getElementById('shareTicketBtn');
 const favToggle = document.getElementById('favToggle');
 const favToggleLabel = document.getElementById('favToggleLabel');
 const infoRow = document.getElementById('infoRow');
@@ -4232,6 +4384,7 @@ function openAdd(){
   recScroll.style.display = 'none';
   deleteBtn.style.display = 'none';
   copyLinkBtn.style.display = 'none';
+  if(shareTicketBtn) shareTicketBtn.style.display = 'none';
   sheetOverlay.classList.add('open');
   setTimeout(()=>f_title.focus(), 200);
 }
@@ -4292,6 +4445,7 @@ function openEdit(id, skipHistory){
   if(m.tmdbId) loadRecommendations(m.tmdbId); else recScroll.style.display = 'none';
   deleteBtn.style.display = 'block';
   copyLinkBtn.style.display = 'block';
+  if(shareTicketBtn) shareTicketBtn.style.display = 'block';
   sheetOverlay.classList.add('open');
   if(!skipHistory) history.pushState({movieId: id}, '', '?movie=' + id);
 }
@@ -5500,13 +5654,177 @@ function getSeasonalEvent(){
   });
 })();
 
+/* ---------- Achievement Unlock Marquee Banner ---------- */
+function showAchievementMarquee(newlyUnlocked){
+  if(!newlyUnlocked || !newlyUnlocked.length) return;
+  let el = document.getElementById('achMarqueeBanner');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'achMarqueeBanner';
+    el.className = 'ach-marquee';
+    el.addEventListener('click', () => el.classList.remove('show'));
+    document.body.appendChild(el);
+  }
+  const first = newlyUnlocked[0];
+  const extra = newlyUnlocked.length > 1 ? ` (+${newlyUnlocked.length - 1} more)` : '';
+  el.innerHTML = `<div class="am-icon">${first.icon}</div><div><div class="am-kicker">Achievement Unlocked</div><div class="am-title">${escapeHtml(first.label)}${extra}</div></div>`;
+  requestAnimationFrame(() => el.classList.add('show'));
+  clearTimeout(el._hideTimer);
+  el._hideTimer = setTimeout(() => el.classList.remove('show'), 4500);
+}
+
+/* ---------- Single-Movie Cinema Ticket Stub Share Card ---------- */
+async function generateTicketStubCard(id){
+  const m = movies[id];
+  if(!m) return;
+  const sortedIds = Object.entries(movies)
+    .sort((a,b) => ((a[1].createdAt||0) - (b[1].createdAt||0)) || a[0].localeCompare(b[0]))
+    .map(([k]) => k);
+  const serial = '#' + String(Math.max(1, sortedIds.indexOf(id) + 1)).padStart(4, '0');
+
+  const W = 1080, H = 1920;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+
+  // Deep leather background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#1C1208'); bg.addColorStop(0.5, '#140D06'); bg.addColorStop(1, '#0D0804');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  // Try loading poster (CORS-safe)
+  let posterImg = null;
+  if(m.poster){
+    posterImg = await new Promise(res => {
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      img.onload = () => res(img); img.onerror = () => res(null);
+      img.src = m.poster;
+    });
+  }
+  // Ambient poster glow behind ticket
+  let glowColor = 'rgba(201,162,39,0.28)';
+  if(posterImg){
+    try{
+      const tc = document.createElement('canvas'); tc.width = 16; tc.height = 16;
+      const tctx = tc.getContext('2d'); tctx.drawImage(posterImg, 0, 0, 16, 16);
+      const d = tctx.getImageData(0,0,16,16).data;
+      let r=0,g=0,b=0,n=0;
+      for(let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; }
+      glowColor = `rgba(${Math.round(r/n)},${Math.round(g/n)},${Math.round(b/n)},0.42)`;
+    }catch(e){}
+  }
+  const rad = ctx.createRadialGradient(W/2, H/2 - 80, 60, W/2, H/2, 760);
+  rad.addColorStop(0, glowColor); rad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = rad; ctx.fillRect(0, 0, W, H);
+
+  // Ticket body geometry with semicircular side notches
+  const tx = 110, ty = 190, tw = W - 220, th = H - 380, tearY = ty + 1140, nr = 36;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(tx, ty, tw, th, 44);
+  const cardGrad = ctx.createLinearGradient(0, ty, 0, ty + th);
+  cardGrad.addColorStop(0, '#2F1D10'); cardGrad.addColorStop(1, '#1A1008');
+  ctx.fillStyle = cardGrad; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#C9A227'; ctx.stroke();
+
+  // Semicircular perforation cutouts
+  ctx.globalCompositeOperation = 'source-over';
+  for(const cx of [tx, tx + tw]){
+    ctx.beginPath(); ctx.arc(cx, tearY, nr, 0, Math.PI * 2);
+    ctx.fillStyle = '#120B05'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#C9A227'; ctx.stroke();
+  }
+  // Dashed tear line
+  ctx.beginPath(); ctx.setLineDash([16, 14]);
+  ctx.moveTo(tx + nr + 14, tearY); ctx.lineTo(tx + tw - nr - 14, tearY);
+  ctx.strokeStyle = 'rgba(232,200,74,0.55)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Top header text
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E8C84A'; ctx.font = 'bold 28px monospace';
+  ctx.fillText(`MY REEL DIARY  ·  ADMIT ONE  ·  ${serial}`, W/2, ty + 78);
+
+  // Poster frame
+  const pw = 460, ph = 690, px = (W - pw) / 2, py = ty + 125;
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 24); ctx.clip();
+  if(posterImg){
+    ctx.drawImage(posterImg, px, py, pw, ph);
+  } else {
+    ctx.fillStyle = '#3D2617'; ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = '#E8C84A'; ctx.font = 'bold 140px Georgia, serif';
+    ctx.fillText((m.title || '?')[0].toUpperCase(), W/2, py + ph/2 + 45);
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 24);
+  ctx.lineWidth = 4; ctx.strokeStyle = '#8B6914'; ctx.stroke();
+
+  // Title, year, director
+  ctx.fillStyle = '#F5E6D3'; ctx.font = 'bold 58px Georgia, serif';
+  const titleText = (m.title || 'Untitled').slice(0, 34);
+  ctx.fillText(titleText, W/2, py + ph + 90);
+  ctx.fillStyle = '#B8A894'; ctx.font = '32px monospace';
+  const subParts = [m.year || '', m.director || ''].filter(Boolean).join('  ·  ');
+  ctx.fillText(subParts.slice(0, 44), W/2, py + ph + 148);
+  const genreLine = (m.genre || []).slice(0, 3).join('  ·  ');
+  if(genreLine){
+    ctx.fillStyle = '#E8C84A'; ctx.font = '26px monospace';
+    ctx.fillText(genreLine.toUpperCase(), W/2, py + ph + 200);
+  }
+
+  // Lower stub: Rating stamp + metadata + note
+  const stubTop = tearY + 95;
+  if(m.myRating){
+    ctx.save();
+    ctx.beginPath(); ctx.arc(W/2, stubTop + 65, 86, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(201,162,39,0.16)'; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = '#E8C84A'; ctx.stroke();
+    ctx.fillStyle = '#E8C84A'; ctx.font = 'bold 64px Georgia, serif';
+    ctx.fillText(Number(m.myRating).toFixed(1), W/2, stubTop + 76);
+    ctx.fillStyle = '#B8A894'; ctx.font = '22px monospace';
+    ctx.fillText('OUT OF 10', W/2, stubTop + 114);
+    ctx.restore();
+  }
+  const metaY = stubTop + 210;
+  ctx.fillStyle = '#B8A894'; ctx.font = '28px monospace';
+  const watchBits = [m.watchDate ? m.watchDate.slice(0,10) : '', m.watchedOn || ''].filter(Boolean).join('   |   ');
+  if(watchBits) ctx.fillText(watchBits.toUpperCase(), W/2, metaY);
+
+  if(m.notes){
+    ctx.fillStyle = '#F5E6D3'; ctx.font = 'italic 30px Georgia, serif';
+    const note = `“${m.notes.replace(/\s+/g,' ').trim().slice(0, 96)}${m.notes.length > 96 ? '…' : ''}”`;
+    const words = note.split(' '); let line = '', y = metaY + 72;
+    for(const w of words){
+      if((line + ' ' + w).length > 36){ ctx.fillText(line.trim(), W/2, y); line = w; y += 44; }
+      else line += ' ' + w;
+    }
+    if(line.trim()) ctx.fillText(line.trim(), W/2, y);
+  }
+  ctx.restore();
+
+  c.toBlob(async blob => {
+    if(!blob) return;
+    const fname = `ticket-${(m.title||'movie').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,30)}.png`;
+    const file = new File([blob], fname, { type: 'image/png' });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      try{ await navigator.share({ files: [file], title: m.title }); return; }catch(e){}
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+    showToast('Ticket stub saved!');
+  }, 'image/png');
+}
+if(shareTicketBtn){
+  shareTicketBtn.addEventListener('click', () => { if(editingId) generateTicketStubCard(editingId); });
+}
+
 /* ---------- Confetti burst (for newly unlocked achievements) ---------- */
 function fireConfetti(){
   const canvas = document.getElementById('confettiCanvas');
   canvas.width = window.innerWidth; canvas.height = window.innerHeight;
   canvas.style.display = 'block';
   const ctx = canvas.getContext('2d');
-  const colors = ['#0A84FF','#5AC8FA','#1C3A5C','#F5F6F8','#30D158'];
+  const colors = ['#E8C84A','#C9A227','#F5E6D3','#D4AF37','#8B2635'];
   const particles = Array.from({length: 80}, () => ({
     x: canvas.width/2, y: canvas.height*0.35,
     vx: (Math.random()-0.5)*14, vy: (Math.random()-1.2)*14,

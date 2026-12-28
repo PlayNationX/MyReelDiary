@@ -116,6 +116,17 @@ class SecurePrefs(context: Context) {
         get() = prefs.getStringSet("unlocked_achievements_ever", emptySet())?.toSet() ?: emptySet()
         set(value) = prefs.edit().putStringSet("unlocked_achievements_ever", value).apply()
 
+    var seenAchievements: Set<String>
+        get() = prefs.getStringSet("seen_achievements", emptySet())?.toSet() ?: emptySet()
+        set(value) = prefs.edit().putStringSet("seen_achievements", value).apply()
+
+    fun getAnnualWatchGoal(year: Int): Int =
+        prefs.getInt("annual_goal_$year", 100).coerceIn(1, 2000)
+
+    fun setAnnualWatchGoal(year: Int, goal: Int) {
+        prefs.edit().putInt("annual_goal_$year", goal.coerceIn(1, 2000)).apply()
+    }
+
     companion object {
         fun sha256(input: String): String {
             val digest = MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))

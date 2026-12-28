@@ -42,8 +42,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -85,10 +87,13 @@ fun MovieTicketStubCard(
     ratingDisplay: RatingDisplayMode,
     onClick: () -> Unit,
     onSwipeDelete: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    serialNumber: String = "",
+    posterModifier: Modifier = Modifier
 ) {
     val c = LocalReelColors.current
     val m = item.record
+    val ambientGlow = rememberPosterDominantColor(m.poster, c.brass)
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             if (value == SwipeToDismissBoxValue.EndToStart) {
@@ -119,12 +124,35 @@ fun MovieTicketStubCard(
         },
         modifier = modifier
     ) {
+        val showStubTear = m.status == "watched" && m.myRating != null
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(14.dp))
                 .background(Brush.linearGradient(listOf(c.cardTop, c.cardBottom)))
+                .background(
+                    Brush.horizontalGradient(
+                        0f to ambientGlow.copy(alpha = if (c.isLight) 0.14f else 0.24f),
+                        0.55f to Color.Transparent
+                    )
+                )
                 .border(1.dp, if (m.favorite) c.brass else c.border, RoundedCornerShape(14.dp))
+                .drawWithContent {
+                    drawContent()
+                    if (showStubTear) {
+                        val tearX = size.width - 82.dp.toPx()
+                        val notchR = 6.dp.toPx()
+                        drawLine(
+                            color = c.brass.copy(alpha = 0.42f),
+                            start = Offset(tearX, notchR + 4.dp.toPx()),
+                            end = Offset(tearX, size.height - notchR - 4.dp.toPx()),
+                            strokeWidth = 1.4.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 7f), 0f)
+                        )
+                        drawCircle(color = c.bgBottom, radius = notchR, center = Offset(tearX, 0f))
+                        drawCircle(color = c.bgBottom, radius = notchR, center = Offset(tearX, size.height))
+                    }
+                }
                 .clickable(onClick = onClick)
         ) {
             Row(
@@ -135,7 +163,7 @@ fun MovieTicketStubCard(
             ) {
                 // Poster thumbnail
                 Box(
-                    modifier = Modifier
+                    modifier = posterModifier
                         .width(70.dp)
                         .aspectRatio(2f / 3f)
                         .clip(RoundedCornerShape(8.dp))
@@ -273,11 +301,25 @@ fun MovieTicketStubCard(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+
+                    if (serialNumber.isNotBlank()) {
+                        Spacer(Modifier.height(4.dp))
+                        val datePart = m.watchDate?.take(10)?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: ""
+                        Text(
+                            text = "STUB $serialNumber$datePart",
+                            color = c.brass.copy(alpha = 0.72f),
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 8.5.sp,
+                            letterSpacing = 0.8.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
 
                 // Ticket rating stub on right
-                if (m.status == "watched" && m.myRating != null) {
-                    Spacer(Modifier.width(10.dp))
+                if (showStubTear && m.myRating != null) {
+                    Spacer(Modifier.width(18.dp))
                     TicketRatingBadge(
                         rating = m.myRating,
                         imdbRating = m.imdbRating,

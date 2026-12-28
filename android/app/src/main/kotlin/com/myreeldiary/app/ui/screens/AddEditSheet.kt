@@ -70,6 +70,8 @@ import com.myreeldiary.app.data.StreamingProvider
 import com.myreeldiary.app.ui.MainViewModel
 import com.myreeldiary.app.ui.components.HalfStarRatingPicker
 import com.myreeldiary.app.ui.components.SmallMetaTag
+import com.myreeldiary.app.ui.components.TicketStubShareHelper
+import com.myreeldiary.app.ui.components.rememberPosterDominantColor
 import com.myreeldiary.app.ui.theme.LocalReelColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -80,7 +82,8 @@ import java.time.LocalDate
 fun AddEditMovieSheet(
     viewModel: MainViewModel,
     editingItem: MovieItem?,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    serialNumber: String = "#0001"
 ) {
     val c = LocalReelColors.current
     val ctx = LocalContext.current
@@ -237,25 +240,94 @@ fun AddEditMovieSheet(
             )
         }
     ) {
+        val headerGlow = rememberPosterDominantColor(poster, c.brass)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        0f to headerGlow.copy(alpha = if (c.isLight) 0.16f else 0.28f),
+                        0.28f to Color.Transparent
+                    )
+                )
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp)
                 .padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (!backdrop.isNullOrBlank()) {
-                AsyncImage(
-                    model = backdrop,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
+            if (!backdrop.isNullOrBlank() || poster.isNotBlank()) {
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(140.dp)
+                        .height(148.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .border(1.dp, c.border, RoundedCornerShape(14.dp))
-                )
+                ) {
+                    if (!backdrop.isNullOrBlank()) {
+                        AsyncImage(
+                            model = backdrop,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(Brush.linearGradient(listOf(headerGlow.copy(alpha = 0.45f), c.cardBottom)))
+                        )
+                    }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    0f to Color.Transparent,
+                                    1f to c.cardTop.copy(alpha = 0.92f)
+                                )
+                            )
+                    )
+                    if (poster.isNotBlank()) {
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.BottomStart)
+                                .padding(10.dp),
+                            verticalAlignment = Alignment.Bottom,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            AsyncImage(
+                                model = poster,
+                                contentDescription = title,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .width(56.dp)
+                                    .aspectRatio(2f / 3f)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .border(1.dp, c.brassLight.copy(alpha = 0.7f), RoundedCornerShape(8.dp))
+                            )
+                            Column(modifier = Modifier.padding(bottom = 4.dp)) {
+                                if (editingItem != null) {
+                                    Text(
+                                        "STUB $serialNumber",
+                                        fontFamily = FontFamily.Monospace,
+                                        fontSize = 9.sp,
+                                        letterSpacing = 1.sp,
+                                        color = c.brassLight
+                                    )
+                                }
+                                Text(
+                                    text = title.ifBlank { "New Movie" },
+                                    color = c.textPrimary,
+                                    fontFamily = FontFamily.Serif,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 18.sp,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
             }
 
             Row(
@@ -698,14 +770,29 @@ fun AddEditMovieSheet(
 
             Spacer(Modifier.height(4.dp))
 
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 if (editingItem != null) {
                     OutlinedButton(
                         onClick = { confirmDelete = true },
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = c.danger),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Delete")
+                        Text("Delete", maxLines = 1)
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                runCatching {
+                                    TicketStubShareHelper.shareMovieTicket(ctx, editingItem, serialNumber)
+                                }.onFailure {
+                                    viewModel.toast("Could not create ticket image")
+                                }
+                            }
+                        },
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = c.brassLight),
+                        modifier = Modifier.weight(1.25f)
+                    ) {
+                        Text("Share Ticket", maxLines = 1)
                     }
                 }
                 OutlinedButton(
@@ -713,7 +800,7 @@ fun AddEditMovieSheet(
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = c.textDim),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Cancel")
+                    Text("Cancel", maxLines = 1)
                 }
             }
 
