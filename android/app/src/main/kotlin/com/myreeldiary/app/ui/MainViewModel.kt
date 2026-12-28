@@ -679,7 +679,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         var run = 0
         var prevWeek: Long? = null
         weekKeys.forEach { w ->
-            run = if (prevWeek != null && w - prevWeek!! == 1L) run + 1 else 1
+            val p = prevWeek
+            run = if (p != null && w - p == 1L) run + 1 else 1
             if (run > bestWeekStreak) bestWeekStreak = run
             prevWeek = w
         }
