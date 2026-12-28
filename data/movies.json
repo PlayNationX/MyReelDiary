@@ -5497,6 +5497,7 @@
         "backdrop": "https://image.tmdb.org/t/p/w342/32RgjX5oniUvL9UpU8TiYlmaydC.jpg",
         "myRating": 9.0,
         "watchDate": "2026-12-28",
+        "favorite": true,
         "imdbID": "tt9052870",
         "imdbRating": "8.3",
         "rtRating": "58%",
@@ -5565,6 +5566,6 @@
             }
         ],
         "createdAt": 1798409288663,
-        "updatedAt": 1798409288663
+        "updatedAt": 1798452027567
     }
 }
