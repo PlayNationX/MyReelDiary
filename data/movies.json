@@ -5749,10 +5749,85 @@
     },
     "m_my96bova_4a0e83": {
         "title": "Merry Christmas",
-        "year": 2026,
+        "year": 2024,
+        "director": "Sriram Raghavan",
+        "genre": [
+            "Drama",
+            "Mystery",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/xzzny20uTtIit2VnxSdAFKcOFmU.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/2NoZ64w4bxzzbu2uGqI9aMpy0z6.jpg",
         "myRating": 1.0,
         "watchDate": "2026-12-30",
+        "imdbID": "tt15392282",
+        "imdbRating": "6.9",
+        "rtRating": "84%",
+        "runtime": 143,
+        "language": "Hindi",
+        "country": "India",
+        "industry": "Bollywood",
+        "trailerKey": "EK4o81P5Lrc",
+        "tmdbId": 890116,
+        "cast": [
+            {
+                "id": 1123766,
+                "name": "Vijay Sethupathi",
+                "profile": "https://image.tmdb.org/t/p/w342/a3HWdfCAbplrvoMNEJCjnkbqqOo.jpg"
+            },
+            {
+                "id": 81869,
+                "name": "Katrina Kaif",
+                "profile": "https://image.tmdb.org/t/p/w342/qwZM9VC8Ubi6RNRa9RGa3kWnmAD.jpg"
+            },
+            {
+                "id": 85733,
+                "name": "Tinnu Anand",
+                "profile": "https://image.tmdb.org/t/p/w342/6fkEiZKNp6jnOQmfQKEjVinhUeL.jpg"
+            },
+            {
+                "id": 4478603,
+                "name": "Pari Maheshwari Sharma"
+            },
+            {
+                "id": 35763,
+                "name": "Sanjay Kapoor",
+                "profile": "https://image.tmdb.org/t/p/w342/yyYWMvzKRFCAdRnZGW3AWie5pQH.jpg"
+            },
+            {
+                "id": 43416,
+                "name": "Vinay Pathak",
+                "profile": "https://image.tmdb.org/t/p/w342/nt4MvHjHq5sF1aPrLyFO1YizD8y.jpg"
+            },
+            {
+                "id": 86056,
+                "name": "Pratima Kazmi",
+                "profile": "https://image.tmdb.org/t/p/w342/qSorgBpBpddG7Z5w72UzO3uJvk7.jpg"
+            },
+            {
+                "id": 85575,
+                "name": "Luke Kenny",
+                "profile": "https://image.tmdb.org/t/p/w342/3FsRRUJraXNQFYETkxj0xKhdvk9.jpg"
+            },
+            {
+                "id": 1040493,
+                "name": "Sahil Vaid",
+                "profile": "https://image.tmdb.org/t/p/w342/cDMYHIBwtto2VoECGrXjzhJkKYh.jpg"
+            },
+            {
+                "id": 1124450,
+                "name": "Gayathrie Shankar",
+                "profile": "https://image.tmdb.org/t/p/w342/bJgZlSd5WCIi7kp3IZKS0FDjIL2.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Netflix",
+                "logo": "https://image.tmdb.org/t/p/w342/gkBLKY6aHLKHmlyUlZW21l6hW4X.png",
+                "type": "subscription"
+            }
+        ],
         "createdAt": 1798577028262,
-        "updatedAt": 1798577051516
+        "updatedAt": 1798577133534
     }
 }
