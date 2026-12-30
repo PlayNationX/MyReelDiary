@@ -8223,5 +8223,74 @@
         ],
         "createdAt": 1798654879694,
         "updatedAt": 1798654879694
+    },
+    "m_myagovoa_321bc1": {
+        "title": "Madura Kanakku",
+        "year": 2025,
+        "director": "Radheshyaam V",
+        "genre": [
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/7kCZoAT0QKBM9RkyX8PSVsWoSeV.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt38691185",
+        "runtime": 108,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "Mxw0cao7ai0",
+        "tmdbId": 1570902,
+        "cast": [
+            {
+                "id": 1188530,
+                "name": "Hareesh Peradi",
+                "profile": "https://image.tmdb.org/t/p/w342/s6Et5mOEicOPGc3mk4vZLiDQVM6.jpg"
+            },
+            {
+                "id": 1061913,
+                "name": "Indrans",
+                "profile": "https://image.tmdb.org/t/p/w342/vs5Acy2hJ4dWoM3xRGdnFKdVXzw.jpg"
+            },
+            {
+                "id": 1608615,
+                "name": "Hareesh Perumanna",
+                "profile": "https://image.tmdb.org/t/p/w342/6yMsL4628NL86MmrGQlMHQ3OSbX.jpg"
+            },
+            {
+                "id": 6121807,
+                "name": "Vishnu Peradi"
+            },
+            {
+                "id": 2616619,
+                "name": "Amina Nijam",
+                "profile": "https://image.tmdb.org/t/p/w342/o0PWtYWRsylTXgH6Sdz76aqPGdW.jpg"
+            },
+            {
+                "id": 1697204,
+                "name": "Nisha Sarangh",
+                "profile": "https://image.tmdb.org/t/p/w342/qBNSgQtJbRm2DyiQYP6BkaWE6Qr.jpg"
+            },
+            {
+                "id": 1819090,
+                "name": "Nirmal Palazhi",
+                "profile": "https://image.tmdb.org/t/p/w342/trWP0Ap0mRnJepUQMflKZ1KFNbR.jpg"
+            },
+            {
+                "id": 2138214,
+                "name": "Senthil Krishna Rajamani",
+                "profile": "https://image.tmdb.org/t/p/w342/wXI4Jo8M01YfE3HtUeL1YpM0eFK.jpg"
+            },
+            {
+                "id": 4981070,
+                "name": "Pradeep Balan"
+            },
+            {
+                "id": 4088655,
+                "name": "K.P.A.C Leela"
+            }
+        ],
+        "createdAt": 1798654905946,
+        "updatedAt": 1798654905946
     }
 }
