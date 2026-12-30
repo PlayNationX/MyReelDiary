@@ -6877,5 +6877,78 @@
         ],
         "createdAt": 1798653529290,
         "updatedAt": 1798653529290
+    },
+    "m_myafwipp_e7447a": {
+        "title": "Mowgli",
+        "year": 2025,
+        "director": "Sandeep Raj",
+        "genre": [
+            "Romance",
+            "Action",
+            "Adventure",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/zWUvV7hEHUrIm5GyoIVWAukzKDX.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/zcWuuXbRR6mxHV2X6G0EcAUXCO0.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt33343597",
+        "runtime": 157,
+        "language": "Telugu",
+        "country": "India",
+        "industry": "Tollywood",
+        "trailerKey": "gd3xol_YZyU",
+        "tmdbId": 1417743,
+        "cast": [
+            {
+                "id": 4321168,
+                "name": "Roshan Kanakala",
+                "profile": "https://image.tmdb.org/t/p/w342/7nA6ODuwW844tXOL1yk1tUwCQAc.jpg"
+            },
+            {
+                "id": 5179979,
+                "name": "Sakshi S Mhadolkar",
+                "profile": "https://image.tmdb.org/t/p/w342/zbwPAITl0bLp0xJcaDE4o5Aggv4.jpg"
+            },
+            {
+                "id": 3763783,
+                "name": "Bandi Saroj Kumar",
+                "profile": "https://image.tmdb.org/t/p/w342/kTkHdOkG5tvsC8xx9DBBlXtr6Jb.jpg"
+            },
+            {
+                "id": 1638514,
+                "name": "Harsha Chemudu",
+                "profile": "https://image.tmdb.org/t/p/w342/be0atwoQTudy7WaVCNwWbQuxjvG.jpg"
+            },
+            {
+                "id": 3081342,
+                "name": "Mounika Reddy",
+                "profile": "https://image.tmdb.org/t/p/w342/yRCxZxjWpDIjadKG38VDtFqYkp.jpg"
+            },
+            {
+                "id": 2187317,
+                "name": "Suhas",
+                "profile": "https://image.tmdb.org/t/p/w342/4TZK8EkWiWPiC7wvDu4yFIXP41D.jpg"
+            },
+            {
+                "id": 6535253,
+                "name": "Sravya Chowdary",
+                "profile": "https://image.tmdb.org/t/p/w342/vzxrdQzt38qydhplHDgVwjkRGTV.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798653582781,
+        "updatedAt": 1798653582781
     }
 }
