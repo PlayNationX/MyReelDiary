@@ -6124,5 +6124,103 @@
         ],
         "createdAt": 1798652702521,
         "updatedAt": 1798652702521
+    },
+    "m_myaff91i_957ada": {
+        "title": "Athi Bheekara Kaamukan",
+        "year": 2025,
+        "director": "C.C. Nithin",
+        "genre": [
+            "Romance",
+            "Comedy"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/dKo7UDzLAuIOOdiaDV8X0KAFRoR.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/njubyJJ9u97oNLe57S8xGreNB9z.jpg",
+        "myRating": 7.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt35741279",
+        "runtime": 127,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1481595,
+        "cast": [
+            {
+                "id": 2016021,
+                "name": "Lukman Avaran",
+                "profile": "https://image.tmdb.org/t/p/w342/w1fSOcEP3cezwPtorTLY1dUIkqv.jpg"
+            },
+            {
+                "id": 1679825,
+                "name": "Drishya Raghunath",
+                "profile": "https://image.tmdb.org/t/p/w342/71WykSyGR50s2NSfa8cVzbBqpYm.jpg"
+            },
+            {
+                "id": 3127337,
+                "name": "Manohari Joy",
+                "profile": "https://image.tmdb.org/t/p/w342/bqGyqfULge3YiiA7KUFmrfS9eir.jpg"
+            },
+            {
+                "id": 4688839,
+                "name": "Karthik",
+                "profile": "https://image.tmdb.org/t/p/w342/huhRJ74taJXNczUNxLcFca4aibi.jpg"
+            },
+            {
+                "id": 3905447,
+                "name": "Aswin Vijayan",
+                "profile": "https://image.tmdb.org/t/p/w342/tQr1JxONJWhmlK4Rm6IymflfEE6.jpg"
+            },
+            {
+                "id": 1669729,
+                "name": "Lishoy",
+                "profile": "https://image.tmdb.org/t/p/w342/4d2yluJjAggVbnyXqcABFnTX0aP.jpg"
+            },
+            {
+                "id": 1184919,
+                "name": "Sohan Seenulal",
+                "profile": "https://image.tmdb.org/t/p/w342/rjSIZMQMWNjb1SdixcP3qlBOAAt.jpg"
+            },
+            {
+                "id": 5910923,
+                "name": "Thambu Wilson"
+            },
+            {
+                "id": 5924665,
+                "name": "Unni Kannan Mangaladam"
+            },
+            {
+                "id": 1263974,
+                "name": "Tovino Thomas",
+                "profile": "https://image.tmdb.org/t/p/w342/uySCXY4TZxEDcVJD8WOjDQmMHc9.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMax",
+                "logo": "https://image.tmdb.org/t/p/w342/a6M9cCqPQrvutSwdXGfxRMOXgoD.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            },
+            {
+                "name": " AP International South Cinema Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/wMxQJ3IZOzM9uJi346QR642FLuZ.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798652777094,
+        "updatedAt": 1798652777094
     }
 }
