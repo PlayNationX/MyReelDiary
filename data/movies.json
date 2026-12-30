@@ -6286,5 +6286,97 @@
         ],
         "createdAt": 1798652995062,
         "updatedAt": 1798652995062
+    },
+    "m_myafl8ek_04b990": {
+        "title": "Ithiri Neram",
+        "year": 2025,
+        "director": "Prasanth Vijay",
+        "genre": [
+            "Romance",
+            "Comedy"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/8NMkShpCvUVFNkBndmNKIfRm5uF.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/fJeXFpqNxatL6SU7XNaJAsIjTup.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt29668971",
+        "runtime": 137,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1196956,
+        "cast": [
+            {
+                "id": 1697412,
+                "name": "Roshan Mathew",
+                "profile": "https://image.tmdb.org/t/p/w342/9BzqaEdErGxF1EDELQEXpnRsqQu.jpg"
+            },
+            {
+                "id": 2472270,
+                "name": "Zarin Shihab",
+                "profile": "https://image.tmdb.org/t/p/w342/7skQdxYBE88qHJy2uUGBQ1Tbn8C.jpg"
+            },
+            {
+                "id": 1391945,
+                "name": "Nandu",
+                "profile": "https://image.tmdb.org/t/p/w342/db5fTGCBP9hlUjqz2sPldT3jNZL.jpg"
+            },
+            {
+                "id": 1859065,
+                "name": "Anand Manmadhan",
+                "profile": "https://image.tmdb.org/t/p/w342/xlx9Rmb3NGHNX7VFGD55kskCM04.jpg"
+            },
+            {
+                "id": 2070607,
+                "name": "Kannan Nayar",
+                "profile": "https://image.tmdb.org/t/p/w342/8xOoUwreZ15H9cwXV8OLtQ1bH3q.jpg"
+            },
+            {
+                "id": 4342596,
+                "name": "Athulya  Sreeni"
+            },
+            {
+                "id": 1471867,
+                "name": "Krishnan Balakrishnan",
+                "profile": "https://image.tmdb.org/t/p/w342/xfIdso6VpnfmWmo6SbWWKr8kgGM.jpg"
+            },
+            {
+                "id": 1697401,
+                "name": "Jeo Baby",
+                "profile": "https://image.tmdb.org/t/p/w342/yIihOlgq7CLgl5xv2IyBBRPPiCG.jpg"
+            },
+            {
+                "id": 5750634,
+                "name": "Srinesh Pai"
+            },
+            {
+                "id": 5750635,
+                "name": "Sreekala Suresh"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Sun Nxt",
+                "logo": "https://image.tmdb.org/t/p/w342/aOdc0phvarGQPIWe9qTZgKMbuJ1.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            },
+            {
+                "name": "MovieSaints",
+                "logo": "https://image.tmdb.org/t/p/w342/8l3XQdcHxewe2oKDaaWPt3MwfJF.png",
+                "type": "rent"
+            }
+        ],
+        "createdAt": 1798653056204,
+        "updatedAt": 1798653056204
     }
 }
