@@ -8343,5 +8343,49 @@
         ],
         "createdAt": 1798654944953,
         "updatedAt": 1798654944953
+    },
+    "m_myagql8w_0a2256": {
+        "title": "Super Jimni",
+        "year": 2025,
+        "director": "Anju Purushot",
+        "genre": [
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/tj8gmXXWCWCZm61zOW3gmxHHZws.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt35449689",
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1676221,
+        "cast": [
+            {
+                "id": 1622276,
+                "name": "Meenakshi Anoop",
+                "profile": "https://image.tmdb.org/t/p/w342/8KNcrp2XoBXto3l9YZPkfRfOlr6.jpg"
+            },
+            {
+                "id": 591113,
+                "name": "Manuraj",
+                "profile": "https://image.tmdb.org/t/p/w342/guA0YQMMd4zlVS7APdX9pnAAHzL.jpg"
+            },
+            {
+                "id": 1296665,
+                "name": "Seema G Nair",
+                "profile": "https://image.tmdb.org/t/p/w342/sJXxQb0aM89GivfJcBOXC1do2hf.jpg"
+            },
+            {
+                "id": 2329483,
+                "name": "Cobra Rajesh"
+            },
+            {
+                "id": 1535507,
+                "name": "Kalabhavan Rahman",
+                "profile": "https://image.tmdb.org/t/p/w342/AuYBI2nkzfq79vywRUxhPJUA6Ru.jpg"
+            }
+        ],
+        "createdAt": 1798654985744,
+        "updatedAt": 1798654985744
     }
 }
