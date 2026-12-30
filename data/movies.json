@@ -7781,5 +7781,32 @@
         ],
         "createdAt": 1798654530609,
         "updatedAt": 1798654530609
+    },
+    "m_myagi33k_64a6ae": {
+        "title": "Rasa",
+        "year": 2025,
+        "director": "Angith Jayaraj",
+        "poster": "https://image.tmdb.org/t/p/w342/vAIlcj8rwknQyRKlAIhQk4jMK3w.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt35184447",
+        "imdbRating": "4.7",
+        "runtime": 133,
+        "country": "India",
+        "industry": "Bollywood",
+        "tmdbId": 1518098,
+        "cast": [
+            {
+                "id": 239728,
+                "name": "Shishir Sharma",
+                "profile": "https://image.tmdb.org/t/p/w342/fNyJckJRkWhMassWL6YlkPMFfvK.jpg"
+            },
+            {
+                "id": 2462453,
+                "name": "Rajiv Kumar"
+            }
+        ],
+        "createdAt": 1798654588976,
+        "updatedAt": 1798654588976
     }
 }
