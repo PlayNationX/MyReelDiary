@@ -6065,5 +6065,64 @@
         ],
         "createdAt": 1798652659181,
         "updatedAt": 1798652659181
+    },
+    "m_myafdni1_103d26": {
+        "title": "Vritta",
+        "year": 2025,
+        "director": "Likith kumar",
+        "genre": [
+            "Mystery",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/oNPao9volH0jAA1jULlQ6hCOmAe.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/33S0Ie8izrclNs9qn3VJAYoD7ro.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt27664022",
+        "runtime": 113,
+        "language": "Kannada",
+        "country": "India",
+        "industry": "Sandalwood",
+        "tmdbId": 1520294,
+        "cast": [
+            {
+                "id": 4504863,
+                "name": "Maahir Mohiuddin",
+                "profile": "https://image.tmdb.org/t/p/w342/kz1BJwfvbGn4qslw9v2rbsBV3CP.jpg"
+            },
+            {
+                "id": 3157621,
+                "name": "Harini Sundararajan",
+                "profile": "https://image.tmdb.org/t/p/w342/eiWVk20RF5i6p6xPbsMqZRHz0fN.jpg"
+            },
+            {
+                "id": 2488387,
+                "name": "Chaithra J Achar",
+                "profile": "https://image.tmdb.org/t/p/w342/mCpqijk7HhguNYcffPhprGVHts5.jpg"
+            },
+            {
+                "id": 5590142,
+                "name": "Master Anuraag"
+            },
+            {
+                "id": 86231,
+                "name": "Shashikala",
+                "profile": "https://image.tmdb.org/t/p/w342/LPnVjkmLPZkwgzX8Uc4gS1a2d5.jpg"
+            },
+            {
+                "id": 1065012,
+                "name": "Srinivasa Prabhu",
+                "profile": "https://image.tmdb.org/t/p/w342/2Mq0YLivWrppJP4W9hxLJ2wVSfH.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Zee5",
+                "logo": "https://image.tmdb.org/t/p/w342/pfeITyrBqroo4i1L9yuyHOuF8qJ.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798652702521,
+        "updatedAt": 1798652702521
     }
 }
