@@ -7554,5 +7554,70 @@
         ],
         "createdAt": 1798654168465,
         "updatedAt": 1798654168465
+    },
+    "m_myagas7s_517bc7": {
+        "title": "Gatha Vaibhava",
+        "year": 2025,
+        "director": "Suni",
+        "genre": [
+            "Fantasy",
+            "Romance",
+            "Comedy"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/aacJ77PR6wx1KE6MQN9IUeytg2J.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/zpkxU2dOfy32kBJ60Zwkv4h6FKB.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt38755084",
+        "imdbRating": "8.1",
+        "runtime": 142,
+        "language": "Kannada",
+        "country": "India",
+        "industry": "Sandalwood",
+        "trailerKey": "7F_jUeDLN7c",
+        "tmdbId": 1580775,
+        "cast": [
+            {
+                "id": 2015323,
+                "name": "Ashika Ranganath",
+                "profile": "https://image.tmdb.org/t/p/w342/eZrmfpxV1KCcKPiX6zWCyJLpaOc.jpg"
+            },
+            {
+                "id": 5817068,
+                "name": "SS Dushyanth"
+            },
+            {
+                "id": 1210130,
+                "name": "Sudha Belawadi",
+                "profile": "https://image.tmdb.org/t/p/w342/pFyCsVlGpScNh36HvaYuI9pZuQf.jpg"
+            },
+            {
+                "id": 2052940,
+                "name": "Krishna Hebbale",
+                "profile": "https://image.tmdb.org/t/p/w342/wHblM4JhKdaP5zSTo0ooNEoCpjg.jpg"
+            },
+            {
+                "id": 5817073,
+                "name": "Kishan bilagali"
+            },
+            {
+                "id": 5817074,
+                "name": "Karthik Rao"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798654248280,
+        "updatedAt": 1798654248280
     }
 }
