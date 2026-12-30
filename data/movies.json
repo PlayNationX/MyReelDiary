@@ -6950,5 +6950,69 @@
         ],
         "createdAt": 1798653582781,
         "updatedAt": 1798653582781
+    },
+    "m_myafx735_32ef2a": {
+        "title": "Uttavar",
+        "year": 2025,
+        "director": "Anil Dev",
+        "genre": [
+            "Romance",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/uBnwyKPwuWohS2hDadwHEp23ntk.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/g1aFMNRIbgnAxNs0cRneeV1Hhjy.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt36434293",
+        "imdbRating": "5.7",
+        "runtime": 104,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1461958,
+        "cast": [
+            {
+                "id": 1797953,
+                "name": "Arun Narayanan"
+            },
+            {
+                "id": 5359870,
+                "name": "Athira Sudheer"
+            },
+            {
+                "id": 5359871,
+                "name": "Vishnu Vijayan Nair"
+            },
+            {
+                "id": 3711442,
+                "name": "Saji Sopanam"
+            },
+            {
+                "id": 5359872,
+                "name": "Dora Bai"
+            },
+            {
+                "id": 5359873,
+                "name": "Roy Mathew Punalur"
+            },
+            {
+                "id": 5359874,
+                "name": "Asha Nair"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMax",
+                "logo": "https://image.tmdb.org/t/p/w342/a6M9cCqPQrvutSwdXGfxRMOXgoD.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798653614369,
+        "updatedAt": 1798653614369
     }
 }
