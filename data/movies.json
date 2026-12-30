@@ -7808,5 +7808,96 @@
         ],
         "createdAt": 1798654588976,
         "updatedAt": 1798654588976
+    },
+    "m_myagjc7y_564fff": {
+        "title": "Theatre: The Myth of Reality",
+        "year": 2025,
+        "director": "Sajin Baabu",
+        "genre": [
+            "Drama",
+            "Mystery"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/pOzGTXDADBP4NvGmV1kfpjr6TTq.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/ryfkZKMeRvQCDKzjTEz2qJJ2fFR.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt36955309",
+        "imdbRating": "6.7",
+        "runtime": 138,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "6KLkZ6wNiLE",
+        "tmdbId": 1296414,
+        "cast": [
+            {
+                "id": 513669,
+                "name": "Rima Kallingal",
+                "profile": "https://image.tmdb.org/t/p/w342/AjP7io1ZggURwNpS0QcP54YXhb7.jpg"
+            },
+            {
+                "id": 3984632,
+                "name": "Ashwathy B",
+                "profile": "https://image.tmdb.org/t/p/w342/vnySYVgyyJRNCktqq98lquDJnki.jpg"
+            },
+            {
+                "id": 1857855,
+                "name": "Dain Davis",
+                "profile": "https://image.tmdb.org/t/p/w342/4kQHKFQi6hLKybMvJcKOwKaHJt2.jpg"
+            },
+            {
+                "id": 2016020,
+                "name": "Sarasa Balussery",
+                "profile": "https://image.tmdb.org/t/p/w342/es8eDvIQ5NkbwpGuty139DOTCzt.jpg"
+            },
+            {
+                "id": 3097203,
+                "name": "Pramod Veliyanad",
+                "profile": "https://image.tmdb.org/t/p/w342/ny9jQwPULaSUesCQBWWherDq7dd.jpg"
+            },
+            {
+                "id": 1471867,
+                "name": "Krishnan Balakrishnan",
+                "profile": "https://image.tmdb.org/t/p/w342/xfIdso6VpnfmWmo6SbWWKr8kgGM.jpg"
+            },
+            {
+                "id": 2328638,
+                "name": "Mekha Rajan",
+                "profile": "https://image.tmdb.org/t/p/w342/ozvsXn6uy0yVQbny2Psn6pGKfbh.jpg"
+            },
+            {
+                "id": 2343400,
+                "name": "Ann Saleem",
+                "profile": "https://image.tmdb.org/t/p/w342/ojzoXPEQeg23RuBtqlbVe9l4zsj.jpg"
+            },
+            {
+                "id": 1678417,
+                "name": "Balaji Sarma",
+                "profile": "https://image.tmdb.org/t/p/w342/9kCA7RCfbxZo7AutiO50nOWixc1.jpg"
+            },
+            {
+                "id": 3561918,
+                "name": "Akhil R C Kavalayoor"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMax",
+                "logo": "https://image.tmdb.org/t/p/w342/a6M9cCqPQrvutSwdXGfxRMOXgoD.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            },
+            {
+                "name": " AP International South Cinema Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/wMxQJ3IZOzM9uJi346QR642FLuZ.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798654647454,
+        "updatedAt": 1798654647454
     }
 }
