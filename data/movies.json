@@ -7157,5 +7157,59 @@
         ],
         "createdAt": 1798653765516,
         "updatedAt": 1798653765516
+    },
+    "m_myag13qi_dc96ba": {
+        "title": "Hathane Udaya",
+        "year": 2025,
+        "director": "A K Kunhirama Panicker",
+        "genre": [
+            "History",
+            "Action"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/9hvwy7gUXZGxsAOIhrisSoo0RFB.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt36594361",
+        "imdbRating": "2.7",
+        "runtime": 110,
+        "industry": "Mollywood",
+        "trailerKey": "a-zy3q7I6k4",
+        "tmdbId": 1466779,
+        "cast": [
+            {
+                "id": 5380915,
+                "name": "Athira Savithri"
+            },
+            {
+                "id": 5380917,
+                "name": "Ram Vijay"
+            },
+            {
+                "id": 4386075,
+                "name": "Devaraj Kozhikode"
+            },
+            {
+                "id": 5380918,
+                "name": "Shiny Vijayan"
+            },
+            {
+                "id": 5788304,
+                "name": "Alwin Mukund"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMax",
+                "logo": "https://image.tmdb.org/t/p/w342/a6M9cCqPQrvutSwdXGfxRMOXgoD.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798653796650,
+        "updatedAt": 1798653796650
     }
 }
