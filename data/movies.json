@@ -8653,5 +8653,82 @@
         ],
         "createdAt": 1798658032482,
         "updatedAt": 1798658032482
+    },
+    "m_myaikfab_6739f9": {
+        "title": "Abhirami",
+        "year": 2024,
+        "director": "Mushthaque Rahman Kariyaden",
+        "genre": [
+            "Comedy",
+            "Drama",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/1Ieyyku6T53QnQpg4LJmivoQk78.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/4ZHdSJnXzcCoQfdAjVcJxwydxjI.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt19363246",
+        "runtime": 105,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "e7X_2k3K9i4",
+        "tmdbId": 1780082,
+        "cast": [
+            {
+                "id": 1523873,
+                "name": "Gayathri Suresh",
+                "profile": "https://image.tmdb.org/t/p/w342/dgnsxSOOmnLbrryqSbi1L534oq8.jpg"
+            },
+            {
+                "id": 1310400,
+                "name": "Roshan Basheer",
+                "profile": "https://image.tmdb.org/t/p/w342/5z4rhyyGcR93qrYMzXD5pVII2A.jpg"
+            },
+            {
+                "id": 1657819,
+                "name": "Harikrishnan",
+                "profile": "https://image.tmdb.org/t/p/w342/uCPow1euEydmZxn5zxagG57e4L1.jpg"
+            },
+            {
+                "id": 4019527,
+                "name": "Naveen Illath"
+            },
+            {
+                "id": 3009535,
+                "name": "Ameya Mathew",
+                "profile": "https://image.tmdb.org/t/p/w342/hrv8NzMWo3GfgRrkvgr1n7XcYOs.jpg"
+            },
+            {
+                "id": 6504435,
+                "name": "Sarah Cyriac"
+            },
+            {
+                "id": 6504440,
+                "name": "Ashraf Kalaparambil"
+            },
+            {
+                "id": 2693311,
+                "name": "Madhu Karuvath"
+            },
+            {
+                "id": 6504442,
+                "name": "Ayesh Abdul Latheef"
+            },
+            {
+                "id": 1755587,
+                "name": "Srikant Murali",
+                "profile": "https://image.tmdb.org/t/p/w342/m82xCpAgdCzjG2D1qg1dmcj5Uhx.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798658057315,
+        "updatedAt": 1798658057315
     }
 }
