@@ -7708,5 +7708,78 @@
         ],
         "createdAt": 1798654293743,
         "updatedAt": 1798654293743
+    },
+    "m_myaggu29_0fdaff": {
+        "title": "The Protector",
+        "year": 2025,
+        "director": "G. M. Manu",
+        "genre": [
+            "Mystery",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/8L9SFfRmtQj6bvKWzm36xmBzT3f.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/onxTCFGVrqVTddBVYRVOVWrFQHM.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt34748847",
+        "imdbRating": "2.7",
+        "runtime": 116,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1634615,
+        "cast": [
+            {
+                "id": 1296632,
+                "name": "Shine Tom Chacko",
+                "profile": "https://image.tmdb.org/t/p/w342/lIfhgkTK8bgM5jS2R91ZvCxKIwj.jpg"
+            },
+            {
+                "id": 520089,
+                "name": "Thalaivasal Vijay",
+                "profile": "https://image.tmdb.org/t/p/w342/2mlbBSwHF2nzlPpVnjXpTKLaoxQ.jpg"
+            },
+            {
+                "id": 1064131,
+                "name": "Rajendran",
+                "profile": "https://image.tmdb.org/t/p/w342/jgIYDgHQVg1ZPbpK1P2r51W3G7M.jpg"
+            },
+            {
+                "id": 1361355,
+                "name": "Sudheer Karamana",
+                "profile": "https://image.tmdb.org/t/p/w342/iS9QP190ibnRdXdfeBpPwKMF3a8.jpg"
+            },
+            {
+                "id": 584795,
+                "name": "Manikuttan",
+                "profile": "https://image.tmdb.org/t/p/w342/sL6Lc8oTNzh5PJe8i4iJ0aXPKZ5.jpg"
+            },
+            {
+                "id": 1333382,
+                "name": "Shivaji Guruvayoor",
+                "profile": "https://image.tmdb.org/t/p/w342/eFTZ6q7pOEWDywkCaHsDyOUKyfw.jpg"
+            },
+            {
+                "id": 974177,
+                "name": "Boban Alummoodan",
+                "profile": "https://image.tmdb.org/t/p/w342/Cj4EVyDQVOgZtcRtqJqtDLMw1Y.jpg"
+            },
+            {
+                "id": 3190090,
+                "name": "Unni Raja",
+                "profile": "https://image.tmdb.org/t/p/w342/2LYy0cp2fOCRJB6zficuXB21Ubv.jpg"
+            },
+            {
+                "id": 1308720,
+                "name": "Devi Chandana",
+                "profile": "https://image.tmdb.org/t/p/w342/kf2Lt1usvkOHG2JcYmQSAeXoY4J.jpg"
+            },
+            {
+                "id": 1673277,
+                "name": "Saji Soman"
+            }
+        ],
+        "createdAt": 1798654530609,
+        "updatedAt": 1798654530609
     }
 }
