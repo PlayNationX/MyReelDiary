@@ -7899,5 +7899,90 @@
         ],
         "createdAt": 1798654647454,
         "updatedAt": 1798654647454
+    },
+    "m_myaglvpy_db0341": {
+        "title": "Khajuraho Dreams",
+        "year": 2025,
+        "director": "Manoj Vaasudev",
+        "genre": [
+            "Adventure",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/eoACrE6qVzQ1lwiNgfxqp5Yf1tH.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/1QyBN3wM3nnxXofyWh4GZiBgzxh.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt11322908",
+        "runtime": 131,
+        "language": "Hindi",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1015580,
+        "cast": [
+            {
+                "id": 1440952,
+                "name": "Arjun Ashokan",
+                "profile": "https://image.tmdb.org/t/p/w342/3uynYipF0acOdIz1cthnfabOs1r.jpg"
+            },
+            {
+                "id": 1473469,
+                "name": "Sharafudheen",
+                "profile": "https://image.tmdb.org/t/p/w342/icEHwPLrRp2sAk3gzylO8ar4Hey.jpg"
+            },
+            {
+                "id": 1135717,
+                "name": "Sreenath Bhasi",
+                "profile": "https://image.tmdb.org/t/p/w342/oPsXUtaE0ZslhaGRdtww0ZpMRe7.jpg"
+            },
+            {
+                "id": 1787692,
+                "name": "Aditi Ravi",
+                "profile": "https://image.tmdb.org/t/p/w342/qgj5UEUFlf5R390Y0j1EILRIFlY.jpg"
+            },
+            {
+                "id": 1956624,
+                "name": "Dhruvan",
+                "profile": "https://image.tmdb.org/t/p/w342/gVQfWlQyNuK13pIl1cTFB4QUnNM.jpg"
+            },
+            {
+                "id": 1600327,
+                "name": "Naina Sarwar",
+                "profile": "https://image.tmdb.org/t/p/w342/ve5tOjktkOP6i8wVUaSAzrSdK1k.jpg"
+            },
+            {
+                "id": 3518600,
+                "name": "Varsha Vishwanath",
+                "profile": "https://image.tmdb.org/t/p/w342/jpY57WfY5GKABpqdkC5CJZsY4OI.jpg"
+            },
+            {
+                "id": 1758662,
+                "name": "Raj Arjun",
+                "profile": "https://image.tmdb.org/t/p/w342/3lW4MxXhkeBavAkvPLpYdExFIZ.jpg"
+            },
+            {
+                "id": 1903831,
+                "name": "Chandhunadh",
+                "profile": "https://image.tmdb.org/t/p/w342/aVp12ZChrArtgkVu3PmxXWxYwy5.jpg"
+            },
+            {
+                "id": 1184919,
+                "name": "Sohan Seenulal",
+                "profile": "https://image.tmdb.org/t/p/w342/rjSIZMQMWNjb1SdixcP3qlBOAAt.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798654766038,
+        "updatedAt": 1798654766038
     }
 }
