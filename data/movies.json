@@ -7211,5 +7211,96 @@
         ],
         "createdAt": 1798653796650,
         "updatedAt": 1798653796650
+    },
+    "m_myag3ihu_8ed34f": {
+        "title": "Mark",
+        "year": 2025,
+        "director": "Vijay Kartikeyaa",
+        "genre": [
+            "Action",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/6LTDv6XHiHN0N77QIFg2tidVvhh.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/6DfHl4CE88x7Rt9oyARQQm6bHXD.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt28961625",
+        "runtime": 144,
+        "language": "Kannada",
+        "country": "India",
+        "industry": "Sandalwood",
+        "trailerKey": "HwYwC_40gtk",
+        "tmdbId": 1510339,
+        "cast": [
+            {
+                "id": 389604,
+                "name": "Kichcha Sudeepa",
+                "profile": "https://image.tmdb.org/t/p/w342/8c5TYgGwbkcQkvC3ZlTU41OfYBN.jpg"
+            },
+            {
+                "id": 2345501,
+                "name": "Deepshikha Chandran",
+                "profile": "https://image.tmdb.org/t/p/w342/f20SM61Foa1U7eO4KZRA0suam3j.jpg"
+            },
+            {
+                "id": 1135117,
+                "name": "Naveen Chandra",
+                "profile": "https://image.tmdb.org/t/p/w342/6iEhNOOqRTOQ0JFSiv6agtqvwx9.jpg"
+            },
+            {
+                "id": 1296632,
+                "name": "Shine Tom Chacko",
+                "profile": "https://image.tmdb.org/t/p/w342/lIfhgkTK8bgM5jS2R91ZvCxKIwj.jpg"
+            },
+            {
+                "id": 1540764,
+                "name": "Yogi Babu",
+                "profile": "https://image.tmdb.org/t/p/w342/4UMOPd8NqGfKp19VQHsnIzlSRUl.jpg"
+            },
+            {
+                "id": 585382,
+                "name": "Vikranth",
+                "profile": "https://image.tmdb.org/t/p/w342/ksMHimRUMXLwJqrZsgGx9TzyQiN.jpg"
+            },
+            {
+                "id": 122986,
+                "name": "Dev Gill",
+                "profile": "https://image.tmdb.org/t/p/w342/8Ta11Sdp6jCCbBEroTbnzoRxkvw.jpg"
+            },
+            {
+                "id": 1124964,
+                "name": "Aruldoss",
+                "profile": "https://image.tmdb.org/t/p/w342/gDMVbi6reJPolJm9qtqYwTWyh4p.jpg"
+            },
+            {
+                "id": 1256447,
+                "name": "Roshini Prakash",
+                "profile": "https://image.tmdb.org/t/p/w342/kQTusKHgUJVeXddPhlHgPfQ62ZY.jpg"
+            },
+            {
+                "id": 1266840,
+                "name": "Guru Somasundaram",
+                "profile": "https://image.tmdb.org/t/p/w342/eqjEcc6LnZI5teGwOrrArAr5vko.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "JioHotstar",
+                "logo": "https://image.tmdb.org/t/p/w342/lTVa4HMlQ1geqGOsbjTCTZlUHvH.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798653909090,
+        "updatedAt": 1798653909090
     }
 }
