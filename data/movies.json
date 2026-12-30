@@ -8292,5 +8292,56 @@
         ],
         "createdAt": 1798654905946,
         "updatedAt": 1798654905946
+    },
+    "m_myagpprt_9b1d0c": {
+        "title": "Kidilam Paru",
+        "year": 2026,
+        "director": "Sugesh S Achary",
+        "genre": [
+            "Comedy",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/4DYxdg22ZKi05ZgQLSekcwnL8IQ.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/96BBhaWKLmymiyJqfPzzUAq97Ak.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt44631165",
+        "imdbRating": "7.8",
+        "runtime": 145,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1680946,
+        "cast": [
+            {
+                "id": 6166773,
+                "name": "Devi Nandana",
+                "profile": "https://image.tmdb.org/t/p/w342/3a6FMNvknc87P5gx5YemGqoyB8P.jpg"
+            },
+            {
+                "id": 6166777,
+                "name": "Arun Lal Kannan",
+                "profile": "https://image.tmdb.org/t/p/w342/gnsSLcCjKRiYEJYCtKY8UpZrE1f.jpg"
+            },
+            {
+                "id": 6166776,
+                "name": "Hari Balakrishnan",
+                "profile": "https://image.tmdb.org/t/p/w342/b5Cv7BGEbI2p9zaoxGah6TyuvzC.jpg"
+            },
+            {
+                "id": 6166779,
+                "name": "Neeraj Chithrakoodam",
+                "profile": "https://image.tmdb.org/t/p/w342/99R51GOkjmqaBaMRdAZi5d6N2eJ.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798654944953,
+        "updatedAt": 1798654944953
     }
 }
