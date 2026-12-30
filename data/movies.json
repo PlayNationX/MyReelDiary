@@ -8442,5 +8442,56 @@
         ],
         "createdAt": 1798655023969,
         "updatedAt": 1798655023969
+    },
+    "m_myagsi63_c522cd": {
+        "title": "Aval",
+        "year": 2026,
+        "director": "Jayaraj",
+        "genre": [
+            "Drama",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/bzoKVgb5YoozTwFRQqCH88Sy8E5.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt30334316",
+        "runtime": 93,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1686046,
+        "cast": [
+            {
+                "id": 1787650,
+                "name": "Niranjana Anoop",
+                "profile": "https://image.tmdb.org/t/p/w342/9L8UWUaFIX06GzaIuP8L6za3YZu.jpg"
+            },
+            {
+                "id": 1625335,
+                "name": "Surabhi Lakshmi",
+                "profile": "https://image.tmdb.org/t/p/w342/wiUgB299IuWJ0FFJLo1IPMJ1BAD.jpg"
+            },
+            {
+                "id": 1739718,
+                "name": "Sabita Jayaraj",
+                "profile": "https://image.tmdb.org/t/p/w342/xVoaZFyH7IOuDJa971tGMHoIm5c.jpg"
+            },
+            {
+                "id": 591074,
+                "name": "KPAC Lalitha",
+                "profile": "https://image.tmdb.org/t/p/w342/fmGcXMxnk8exC4pnJ76GrmsURdh.jpg"
+            },
+            {
+                "id": 6719057,
+                "name": "Nithin Ranjith Panicker"
+            },
+            {
+                "id": 2625066,
+                "name": "Shiny Sarah",
+                "profile": "https://image.tmdb.org/t/p/w342/pJfClDGaqV7VIfbHYAeqPbiDY5G.jpg"
+            }
+        ],
+        "createdAt": 1798655075067,
+        "updatedAt": 1798655075067
     }
 }
