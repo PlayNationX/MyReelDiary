@@ -6135,7 +6135,7 @@
         ],
         "poster": "https://image.tmdb.org/t/p/w342/dKo7UDzLAuIOOdiaDV8X0KAFRoR.jpg",
         "backdrop": "https://image.tmdb.org/t/p/w342/njubyJJ9u97oNLe57S8xGreNB9z.jpg",
-        "myRating": 7.0,
+        "myRating": 1.0,
         "watchDate": "2026-12-30",
         "imdbID": "tt35741279",
         "runtime": 127,
@@ -6221,6 +6221,6 @@
             }
         ],
         "createdAt": 1798652777094,
-        "updatedAt": 1798652777094
+        "updatedAt": 1798652788975
     }
 }
