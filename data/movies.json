@@ -7419,5 +7419,59 @@
         ],
         "createdAt": 1798653990188,
         "updatedAt": 1798653990188
+    },
+    "m_myag81mx_d5186f": {
+        "title": "45",
+        "year": 2025,
+        "director": "Arjun Janya",
+        "genre": [
+            "Action"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/sfYdbHP1pYu0pvw0uIE7HOjMVSh.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/hY5wwpqjYhDye292I4tPcLWXu3P.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt27263807",
+        "imdbRating": "5.7",
+        "runtime": 144,
+        "language": "Hindi",
+        "country": "India",
+        "industry": "Sandalwood",
+        "trailerKey": "cuFgua8Yg3E",
+        "tmdbId": 1382160,
+        "cast": [
+            {
+                "id": 1906560,
+                "name": "Raj B Shetty",
+                "profile": "https://image.tmdb.org/t/p/w342/vlNvrGhaYzmRxhkd4GOKFNfSkHY.jpg"
+            },
+            {
+                "id": 1054336,
+                "name": "Upendra",
+                "profile": "https://image.tmdb.org/t/p/w342/lcxwf2cFMmO2JH1fGULGzfBprk.jpg"
+            },
+            {
+                "id": 1343007,
+                "name": "Shiva Rajkumar",
+                "profile": "https://image.tmdb.org/t/p/w342/aOQ6tjRLjMReW8Pig9PjJaudl5b.jpg"
+            },
+            {
+                "id": 2549716,
+                "name": "Kaustubha Mani ",
+                "profile": "https://image.tmdb.org/t/p/w342/fsRMTMpVO6jUeu0fMWLPzskAoXN.jpg"
+            },
+            {
+                "id": 2902858,
+                "name": "Jaffer Sadiq",
+                "profile": "https://image.tmdb.org/t/p/w342/tG2FTwqNobBq0q6MYhdbAObrORH.jpg"
+            },
+            {
+                "id": 1752069,
+                "name": "Pramod Shetty",
+                "profile": "https://image.tmdb.org/t/p/w342/86EdpeMO9V7tQt1tgIk3MpnKSTH.jpg"
+            }
+        ],
+        "createdAt": 1798654120521,
+        "updatedAt": 1798654120521
     }
 }
