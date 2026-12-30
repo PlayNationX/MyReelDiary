@@ -8081,5 +8081,93 @@
         ],
         "createdAt": 1798654800789,
         "updatedAt": 1798654800789
+    },
+    "m_myagnmzq_54abf7": {
+        "title": "Written & Directed by God",
+        "year": 2025,
+        "director": "Febi George Stonefield",
+        "genre": [
+            "Fantasy",
+            "Comedy"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/vYCJihP5IQwUw9RMSmeGg7yU1FP.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/2r4Q1bpKkTMCbe7930QCSJmY97V.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt27170332",
+        "imdbRating": "5.6",
+        "runtime": 123,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1101684,
+        "cast": [
+            {
+                "id": 1071565,
+                "name": "Sunny Wayne",
+                "profile": "https://image.tmdb.org/t/p/w342/hDItNlwPcxDLHzSKDUYoEztp2yo.jpg"
+            },
+            {
+                "id": 591117,
+                "name": "Saiju Kurup",
+                "profile": "https://image.tmdb.org/t/p/w342/4NMeGiBEBjkmBcX5PStRHFOcrOu.jpg"
+            },
+            {
+                "id": 2288336,
+                "name": "Aparna Das",
+                "profile": "https://image.tmdb.org/t/p/w342/eLcg4bZfNVOW0h0T7AWonpSpu3g.jpg"
+            },
+            {
+                "id": 1569584,
+                "name": "Bibin George",
+                "profile": "https://image.tmdb.org/t/p/w342/3vp5ajPUkIUN95ntqcCSfvwoHcb.jpg"
+            },
+            {
+                "id": 4165198,
+                "name": "Vaisakh Vijayan",
+                "profile": "https://image.tmdb.org/t/p/w342/64BUiRg0XW7JN62z0a8nUHbUKfU.jpg"
+            },
+            {
+                "id": 2288359,
+                "name": "Austin Dan",
+                "profile": "https://image.tmdb.org/t/p/w342/5S5QzHu2DVzE4TmnQIAhhshVjbW.jpg"
+            },
+            {
+                "id": 6398957,
+                "name": "Fathima Mehak"
+            },
+            {
+                "id": 1380127,
+                "name": "Chembil Ashokan",
+                "profile": "https://image.tmdb.org/t/p/w342/cWw8ZAOlxTdeFVzMeoW3MdsYxqL.jpg"
+            },
+            {
+                "id": 6398959,
+                "name": "Nidha Radha"
+            },
+            {
+                "id": 6398962,
+                "name": "Padmaraga Menon"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            },
+            {
+                "name": " AP International South Cinema Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/wMxQJ3IZOzM9uJi346QR642FLuZ.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Ultraplaybox Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/2HqKJnC0wQOfxqRZ8CWhRJCvKX3.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798654848038,
+        "updatedAt": 1798654848038
     }
 }
