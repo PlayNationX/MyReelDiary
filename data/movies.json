@@ -6378,5 +6378,72 @@
         ],
         "createdAt": 1798653056204,
         "updatedAt": 1798653056204
+    },
+    "m_myafm8m1_894e59": {
+        "title": "Jagala",
+        "year": 2025,
+        "poster": "https://image.tmdb.org/t/p/w342/2uwlO3d9RueXJklWsYjpSO4EJZR.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/tMCcJ9tyHqZnkWYtYkMXscUgiwv.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt26755355",
+        "runtime": 87,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "X3VYZOwk43o",
+        "tmdbId": 1610569,
+        "cast": [
+            {
+                "id": 1199716,
+                "name": "Balachandran Chullikkadu",
+                "profile": "https://image.tmdb.org/t/p/w342/4ohBb7UlXxplLZxSo0fIg05nXNQ.jpg"
+            },
+            {
+                "id": 1840471,
+                "name": "Bitto Davis",
+                "profile": "https://image.tmdb.org/t/p/w342/hOgWT8Sr9gYDPA9MGVT1PpUqgvD.jpg"
+            },
+            {
+                "id": 2963385,
+                "name": "Ramadevi Kannanchery",
+                "profile": "https://image.tmdb.org/t/p/w342/eiepbWa4FUy1EMWi82MpaTFfCcl.jpg"
+            },
+            {
+                "id": 1551198,
+                "name": "Santhosh Keezhattoor",
+                "profile": "https://image.tmdb.org/t/p/w342/fl39fT0fSTeLCaJAsbybXgHMVUw.jpg"
+            },
+            {
+                "id": 1679827,
+                "name": "Mareena Michael",
+                "profile": "https://image.tmdb.org/t/p/w342/zBtoWhF9bFAILmEaIC8TWA7ucxL.jpg"
+            },
+            {
+                "id": 5920435,
+                "name": "Vijayan V. Nair"
+            },
+            {
+                "id": 1390304,
+                "name": "Kannan Pattambi",
+                "profile": "https://image.tmdb.org/t/p/w342/fU2ntqfvgZM4ZdxPNQJlJOEScCI.jpg"
+            },
+            {
+                "id": 5920444,
+                "name": "Murali Ram"
+            },
+            {
+                "id": 1838711,
+                "name": "Appunni Sasi",
+                "profile": "https://image.tmdb.org/t/p/w342/w1r8hrMHtBp7bjmco3tI269byMB.jpg"
+            },
+            {
+                "id": 1162629,
+                "name": "Sunil Sukhada",
+                "profile": "https://image.tmdb.org/t/p/w342/qgamc1v6ROT3zn6bSMs2vS6U7ht.jpg"
+            }
+        ],
+        "createdAt": 1798653103129,
+        "updatedAt": 1798653103129
     }
 }
