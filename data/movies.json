@@ -8387,5 +8387,60 @@
         ],
         "createdAt": 1798654985744,
         "updatedAt": 1798654985744
+    },
+    "m_myagreqp_5d143f": {
+        "title": "Aaahladam",
+        "year": 2025,
+        "director": "Jijish Gopi",
+        "genre": [
+            "Horror",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/4iqSeODQShVu0Iwx3qDezrfgIn2.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/82zZ3QPVoLjULYlnsuTP01xYgnf.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt37368207",
+        "runtime": 66,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "zuqImfFgwZM",
+        "tmdbId": 1707927,
+        "cast": [
+            {
+                "id": 6262686,
+                "name": "Alanthattil Anuraj"
+            },
+            {
+                "id": 6262688,
+                "name": "Mathew Helna"
+            },
+            {
+                "id": 6262691,
+                "name": "Ragesh Menon"
+            },
+            {
+                "id": 6262709,
+                "name": "Aniket Jijish"
+            },
+            {
+                "id": 6262713,
+                "name": "Vibin Narayanan"
+            },
+            {
+                "id": 6262693,
+                "name": "Jijish Gopi"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798655023969,
+        "updatedAt": 1798655023969
     }
 }
