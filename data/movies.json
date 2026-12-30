@@ -6699,5 +6699,87 @@
         ],
         "createdAt": 1798653474417,
         "updatedAt": 1798653474417
+    },
+    "m_myafuqqu_9775f6": {
+        "title": "Akhanda 2: Thaandavam",
+        "year": 2025,
+        "director": "Boyapati Srinu",
+        "genre": [
+            "Action",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/jo9efbQSGDZNQ6xMocyD1prFjdF.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/fyAIKONWYLEZSptXBrAtCY1Oipt.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt15387182",
+        "imdbRating": "5.3",
+        "runtime": 164,
+        "language": "Telugu",
+        "country": "India",
+        "industry": "Tollywood",
+        "trailerKey": "2mt6f8rIEi4",
+        "tmdbId": 1372588,
+        "cast": [
+            {
+                "id": 150529,
+                "name": "Nandamuri Balakrishna",
+                "profile": "https://image.tmdb.org/t/p/w342/vOqW5ByakRQOUOn6ipupgioxsM9.jpg"
+            },
+            {
+                "id": 584595,
+                "name": "Pragya Jaiswal",
+                "profile": "https://image.tmdb.org/t/p/w342/h0MW18aiuE9XLa19du1rCMQ3BLN.jpg"
+            },
+            {
+                "id": 1725208,
+                "name": "Samyuktha",
+                "profile": "https://image.tmdb.org/t/p/w342/gUQoFNfTkQe3iop2tqtCIcDyQvk.jpg"
+            },
+            {
+                "id": 545012,
+                "name": "Aadhi Pinisetty",
+                "profile": "https://image.tmdb.org/t/p/w342/m5HrEYFIPaO73RCGLrPbpoqKRxt.jpg"
+            },
+            {
+                "id": 5383834,
+                "name": "Akshara Nunna Sujana",
+                "profile": "https://image.tmdb.org/t/p/w342/imc1zI3hNCJrbvPWsm5vxM3FOjN.jpg"
+            },
+            {
+                "id": 1489982,
+                "name": "Harshaali Malthotra",
+                "profile": "https://image.tmdb.org/t/p/w342/nwUQVx1hFALTVnRZVcegyqrdu71.jpg"
+            },
+            {
+                "id": 1543640,
+                "name": "Kabir Duhan Singh",
+                "profile": "https://image.tmdb.org/t/p/w342/lAVAxFARP63oTHMYWpwHrWsXPWa.jpg"
+            },
+            {
+                "id": 1088431,
+                "name": "Shamna Kasim",
+                "profile": "https://image.tmdb.org/t/p/w342/TDjD3RpKSgbwSApdpPhFXRtwf8.jpg"
+            },
+            {
+                "id": 1093644,
+                "name": "Saswata Chatterjee",
+                "profile": "https://image.tmdb.org/t/p/w342/cVJVLDy7BNzIbFMcJBPOWeN0Kb.jpg"
+            },
+            {
+                "id": 1110116,
+                "name": "Tarun Khanna",
+                "profile": "https://image.tmdb.org/t/p/w342/puUE8PufQhZfqKiVbTuvzuct6s.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Netflix",
+                "logo": "https://image.tmdb.org/t/p/w342/gkBLKY6aHLKHmlyUlZW21l6hW4X.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798653499878,
+        "updatedAt": 1798653499878
     }
 }
