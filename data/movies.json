@@ -7077,5 +7077,85 @@
         ],
         "createdAt": 1798653637614,
         "updatedAt": 1798653637614
+    },
+    "m_myag0fpo_f9cf51": {
+        "title": "Rippan Swamy",
+        "year": 2025,
+        "director": "Kishor Mudubidire",
+        "genre": [
+            "Crime",
+            "Thriller",
+            "Drama",
+            "Comedy",
+            "Action",
+            "Mystery",
+            "Romance"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/uzmtHIx5jeDXPJQCxCZXq9KsSyH.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/6SeDw4OwnD42gzFnlCmwIQ6c8oW.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt32085559",
+        "imdbRating": "5.2",
+        "runtime": 140,
+        "language": "Kannada",
+        "country": "India",
+        "industry": "Sandalwood",
+        "trailerKey": "vwjIbg6Cbtg",
+        "tmdbId": 1541181,
+        "cast": [
+            {
+                "id": 1342990,
+                "name": "Vijay Raghavendra",
+                "profile": "https://image.tmdb.org/t/p/w342/xDidh1QQ94MkTXS4toYw9eemV47.jpg"
+            },
+            {
+                "id": 2034483,
+                "name": "Ashwini Chandrashekaran",
+                "profile": "https://image.tmdb.org/t/p/w342/uLNuxjYZ9ROHFS7AZX77XbkS36m.jpg"
+            },
+            {
+                "id": 4098310,
+                "name": "Vajradheer Jain"
+            },
+            {
+                "id": 2482177,
+                "name": "Yamuna Srinidhi",
+                "profile": "https://image.tmdb.org/t/p/w342/veXGIh2TB10uqYKzlWcpjIb7dvN.jpg"
+            },
+            {
+                "id": 5948543,
+                "name": "Krishnamurthy Kavattaru"
+            },
+            {
+                "id": 2116059,
+                "name": "Prakash K Thuminadu",
+                "profile": "https://image.tmdb.org/t/p/w342/rgdt94JmcKNwoy2sh6F1YeNrO9B.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Zee5",
+                "logo": "https://image.tmdb.org/t/p/w342/pfeITyrBqroo4i1L9yuyHOuF8qJ.png",
+                "type": "subscription"
+            },
+            {
+                "name": "aha",
+                "logo": "https://image.tmdb.org/t/p/w342/lQfufiZGM4PKayHZrWDADGC1aU3.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798653765516,
+        "updatedAt": 1798653765516
     }
 }
