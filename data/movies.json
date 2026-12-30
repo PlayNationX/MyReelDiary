@@ -7473,5 +7473,86 @@
         ],
         "createdAt": 1798654120521,
         "updatedAt": 1798654120521
+    },
+    "m_myag92mp_3832f9": {
+        "title": "Gurram Paapi Reddy",
+        "year": 2025,
+        "director": "Murali Manohar Reddy",
+        "genre": [
+            "Comedy",
+            "Drama",
+            "Romance"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/fo7TpR3Pyfxl7DjT3VlvMFgFeOd.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/e8A6wYBmJSgPZH0dX42j65X0Fza.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt36815135",
+        "imdbRating": "5.4",
+        "language": "Telugu",
+        "country": "India",
+        "industry": "Tollywood",
+        "tmdbId": 1518070,
+        "cast": [
+            {
+                "id": 2553128,
+                "name": "Naresh Agastya",
+                "profile": "https://image.tmdb.org/t/p/w342/UQsBo3oeK5aw9tNHpLA2XKrgQt.jpg"
+            },
+            {
+                "id": 2997847,
+                "name": "Faria Abdullah",
+                "profile": "https://image.tmdb.org/t/p/w342/gZo1klQKtU2k15eP2Own84aPZom.jpg"
+            },
+            {
+                "id": 1196109,
+                "name": "Rajkumar Kasireddy",
+                "profile": "https://image.tmdb.org/t/p/w342/u7kPoGR1d3Xuo633V4hIBdhiLdm.jpg"
+            },
+            {
+                "id": 3680843,
+                "name": "Vamshidhar Kosgi Goud",
+                "profile": "https://image.tmdb.org/t/p/w342/qFTeU5nIpZD0z1pX25tibgHWzvq.jpg"
+            },
+            {
+                "id": 1540764,
+                "name": "Yogi Babu",
+                "profile": "https://image.tmdb.org/t/p/w342/4UMOPd8NqGfKp19VQHsnIzlSRUl.jpg"
+            },
+            {
+                "id": 3392618,
+                "name": "Jeevan Kumar",
+                "profile": "https://image.tmdb.org/t/p/w342/iO0ppgzikOGPss28vUEVX9VkrpD.jpg"
+            },
+            {
+                "id": 509737,
+                "name": "John Vijay",
+                "profile": "https://image.tmdb.org/t/p/w342/1H4uUEI32DmZWfTGmWnXyu0BrU7.jpg"
+            },
+            {
+                "id": 113810,
+                "name": "Brahmanandam",
+                "profile": "https://image.tmdb.org/t/p/w342/zh6nWEIy3l1dsZA9EDuDezq867b.jpg"
+            },
+            {
+                "id": 1064131,
+                "name": "Rajendran",
+                "profile": "https://image.tmdb.org/t/p/w342/jgIYDgHQVg1ZPbpK1P2r51W3G7M.jpg"
+            },
+            {
+                "id": 1755710,
+                "name": "Naga Mahesh",
+                "profile": "https://image.tmdb.org/t/p/w342/jx2QdDAKx48GcAiIblA8EWduKfn.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Zee5",
+                "logo": "https://image.tmdb.org/t/p/w342/pfeITyrBqroo4i1L9yuyHOuF8qJ.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798654168465,
+        "updatedAt": 1798654168465
     }
 }
