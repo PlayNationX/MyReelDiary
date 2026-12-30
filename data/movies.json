@@ -7382,5 +7382,42 @@
         ],
         "createdAt": 1798653964319,
         "updatedAt": 1798653964319
+    },
+    "m_myag592k_a16736": {
+        "title": "Odiyangam",
+        "year": 2025,
+        "director": "Sunil Subramanian",
+        "genre": [
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/ce2c2P02fwCTS18vjMXlAZ4hPeb.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/A45gcOaksqMLCEG15hSQa7ZHb4x.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt38361234",
+        "language": "Malayalam",
+        "industry": "Mollywood",
+        "trailerKey": "KTMWnCY0NvM",
+        "tmdbId": 1548607,
+        "cast": [
+            {
+                "id": 5697207,
+                "name": "Sreejith Panicker"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMax",
+                "logo": "https://image.tmdb.org/t/p/w342/a6M9cCqPQrvutSwdXGfxRMOXgoD.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798653990188,
+        "updatedAt": 1798653990188
     }
 }
