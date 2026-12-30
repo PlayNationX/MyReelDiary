@@ -7619,5 +7619,94 @@
         ],
         "createdAt": 1798654248280,
         "updatedAt": 1798654248280
+    },
+    "m_myagbran_ae6bf2": {
+        "title": "Mindiyum Paranjum",
+        "year": 2025,
+        "director": "Arun Bose",
+        "genre": [
+            "Romance",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/2TfEGFtcYenVrydMVJ2fiPXb5dl.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/daBv4Hz3l1WzE0dByw5efexYrQp.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt21379570",
+        "imdbRating": "5.3",
+        "runtime": 102,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 911244,
+        "cast": [
+            {
+                "id": 1098547,
+                "name": "Unni Mukundan",
+                "profile": "https://image.tmdb.org/t/p/w342/7Pn9GASysyTG6ZnPhsuRq4ESArC.jpg"
+            },
+            {
+                "id": 1620957,
+                "name": "Aparna Balamurali",
+                "profile": "https://image.tmdb.org/t/p/w342/yhltqG1SowF0IaHxLXCVQZacz1S.jpg"
+            },
+            {
+                "id": 1296662,
+                "name": "Jude Anthany Joseph",
+                "profile": "https://image.tmdb.org/t/p/w342/6R8XUCFcc5qOVLv1Q0Xtd45qR9C.jpg"
+            },
+            {
+                "id": 1696318,
+                "name": "Maala Parvathi",
+                "profile": "https://image.tmdb.org/t/p/w342/l0iW1LfapmsXcvJaLPuwb68L5Ll.jpg"
+            },
+            {
+                "id": 584777,
+                "name": "Jaffer Idukki",
+                "profile": "https://image.tmdb.org/t/p/w342/6kkv7LDD0NIGFTKZyrgGH5KGZpR.jpg"
+            },
+            {
+                "id": 3639237,
+                "name": "Sanju Madhu"
+            },
+            {
+                "id": 3421750,
+                "name": "RJ Murugan"
+            },
+            {
+                "id": 1184919,
+                "name": "Sohan Seenulal",
+                "profile": "https://image.tmdb.org/t/p/w342/rjSIZMQMWNjb1SdixcP3qlBOAAt.jpg"
+            },
+            {
+                "id": 5282181,
+                "name": "Vijitha Vijayakumar",
+                "profile": "https://image.tmdb.org/t/p/w342/wORKqqUY4Z8vKMLq5jmkblyGfaM.jpg"
+            },
+            {
+                "id": 3072538,
+                "name": "Geethi Sangeetha",
+                "profile": "https://image.tmdb.org/t/p/w342/jk1CaJgJ8dy0Ku817Ppm7s4I4wU.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Sun Nxt",
+                "logo": "https://image.tmdb.org/t/p/w342/aOdc0phvarGQPIWe9qTZgKMbuJ1.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798654293743,
+        "updatedAt": 1798654293743
     }
 }
