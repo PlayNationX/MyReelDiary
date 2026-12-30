@@ -8802,5 +8802,92 @@
         ],
         "createdAt": 1798658107315,
         "updatedAt": 1798658107315
+    },
+    "m_myaimcjk_77b071": {
+        "title": "Aghosham",
+        "year": 2025,
+        "director": "Amal K Joby",
+        "genre": [
+            "Crime",
+            "Drama"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/wr19UMYGEORF0oCcPbDvZF8WU6E.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/sKeY6micSsQD4iiKkUukLMR4vLI.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt38781186",
+        "imdbRating": "7.8",
+        "runtime": 152,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "7Aerk3ngmD4",
+        "tmdbId": 1516545,
+        "cast": [
+            {
+                "id": 587752,
+                "name": "Narain",
+                "profile": "https://image.tmdb.org/t/p/w342/d0ApUGeFuGXpBkODIc6eLbBkb7B.jpg"
+            },
+            {
+                "id": 1435724,
+                "name": "Jaise Jose",
+                "profile": "https://image.tmdb.org/t/p/w342/240eal2wPjRa5ZztbOgJBtLsnPe.jpg"
+            },
+            {
+                "id": 584765,
+                "name": "Vijayaraghavan",
+                "profile": "https://image.tmdb.org/t/p/w342/3AE7r02YPbSrEUIfP7gUN7lLNfI.jpg"
+            },
+            {
+                "id": 1130154,
+                "name": "Aju Varghese",
+                "profile": "https://image.tmdb.org/t/p/w342/1kP34TpAdUt174VZWCaxHua2sy1.jpg"
+            },
+            {
+                "id": 990521,
+                "name": "Johny Antony",
+                "profile": "https://image.tmdb.org/t/p/w342/pexfjL8oTDJvRlUeUTJcrgGjEXX.jpg"
+            },
+            {
+                "id": 5025736,
+                "name": "Bobby Kurian",
+                "profile": "https://image.tmdb.org/t/p/w342/7o9p9h2iXslvewn2tt5fmcVmxzb.jpg"
+            },
+            {
+                "id": 1705031,
+                "name": "Shaju Sreedhar",
+                "profile": "https://image.tmdb.org/t/p/w342/4vDa8Q8VxZ9A6BRqY5f7rPIyIwS.jpg"
+            },
+            {
+                "id": 1389740,
+                "name": "Rony David Raj",
+                "profile": "https://image.tmdb.org/t/p/w342/xVF53sOhi28IDqPlir2EXfrF9AI.jpg"
+            },
+            {
+                "id": 1755587,
+                "name": "Srikant Murali",
+                "profile": "https://image.tmdb.org/t/p/w342/m82xCpAgdCzjG2D1qg1dmcj5Uhx.jpg"
+            },
+            {
+                "id": 2033662,
+                "name": "Kottayam Ramesh",
+                "profile": "https://image.tmdb.org/t/p/w342/fqkseLFq3V1i3n4PsTmWtNoK0JD.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            },
+            {
+                "name": " AP International South Cinema Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/wMxQJ3IZOzM9uJi346QR642FLuZ.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798658147072,
+        "updatedAt": 1798658147072
     }
 }
