@@ -8169,5 +8169,59 @@
         ],
         "createdAt": 1798654848038,
         "updatedAt": 1798654848038
+    },
+    "m_myagobf2_f1b5fd": {
+        "title": "Eesha",
+        "year": 2025,
+        "director": "Srinivas Manne",
+        "genre": [
+            "Horror",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/87MhKILHPwcForDY0HxzII4tPvA.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/s9KTqzmvfdGwWKTT46MmcIoPpI3.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt39109585",
+        "imdbRating": "6.9",
+        "runtime": 127,
+        "language": "Telugu",
+        "country": "India",
+        "industry": "Tollywood",
+        "tmdbId": 1601310,
+        "cast": [
+            {
+                "id": 1306317,
+                "name": "Thrigun",
+                "profile": "https://image.tmdb.org/t/p/w342/jONRFFiUG3qEIaPOUaUoC3eDi6E.jpg"
+            },
+            {
+                "id": 1543708,
+                "name": "Hebah Patel",
+                "profile": "https://image.tmdb.org/t/p/w342/hZM5aTM75NRQes6lRLkM2eT8Z9X.jpg"
+            },
+            {
+                "id": 3226921,
+                "name": "Sirisha Hanumanth",
+                "profile": "https://image.tmdb.org/t/p/w342/maLOWkPpqDlvoH7JKFIr9nZJ2d8.jpg"
+            },
+            {
+                "id": 3372656,
+                "name": "Akhil Raj Uddemari",
+                "profile": "https://image.tmdb.org/t/p/w342/wBnj6VLNzBZnQDWjw4681vkvYSw.jpg"
+            },
+            {
+                "id": 584878,
+                "name": "Babloo Prithiveeraj",
+                "profile": "https://image.tmdb.org/t/p/w342/lnRXcRebSmfJaSaRqTt91o1vkhE.jpg"
+            },
+            {
+                "id": 3280453,
+                "name": "Mime Madhu",
+                "profile": "https://image.tmdb.org/t/p/w342/zod6tJC2AOC7x2PTCsARhjXx9lu.jpg"
+            }
+        ],
+        "createdAt": 1798654879694,
+        "updatedAt": 1798654879694
     }
 }
