@@ -5983,5 +5983,87 @@
         ],
         "createdAt": 1798652499181,
         "updatedAt": 1798652499181
+    },
+    "m_myafcq25_bff722": {
+        "title": "Andhra King Taluka",
+        "year": 2025,
+        "director": "Mahesh Babu P",
+        "genre": [
+            "Action",
+            "Drama",
+            "Romance",
+            "Family"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/Ae3MyIuCf4JIKPqCpKv9KIcX09a.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/f6vtDzjT5dnwytOmmzWjdFVzYSL.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-30",
+        "imdbID": "tt32553651",
+        "imdbRating": "6.5",
+        "runtime": 166,
+        "language": "Telugu",
+        "country": "India",
+        "industry": "Tollywood",
+        "tmdbId": 1407437,
+        "cast": [
+            {
+                "id": 544986,
+                "name": "Ram Pothineni",
+                "profile": "https://image.tmdb.org/t/p/w342/co7EItZMqNAvKJmH16NMoVB24cl.jpg"
+            },
+            {
+                "id": 1054336,
+                "name": "Upendra",
+                "profile": "https://image.tmdb.org/t/p/w342/lcxwf2cFMmO2JH1fGULGzfBprk.jpg"
+            },
+            {
+                "id": 4485095,
+                "name": "Bhagyashri Borse",
+                "profile": "https://image.tmdb.org/t/p/w342/3gVgbXl0YC1xxrFatf0pEkFbK4Q.jpg"
+            },
+            {
+                "id": 586629,
+                "name": "Rao Ramesh",
+                "profile": "https://image.tmdb.org/t/p/w342/jzO0wN21tEcmz0haekvliQU91JM.jpg"
+            },
+            {
+                "id": 85588,
+                "name": "Murali Sharma",
+                "profile": "https://image.tmdb.org/t/p/w342/8m4L7L9lK4Z2YK4Jg97pMbA0Le5.jpg"
+            },
+            {
+                "id": 1882128,
+                "name": "Rahul Ramakrishna",
+                "profile": "https://image.tmdb.org/t/p/w342/jsRbEXcUgR8zniBb3UTGOqrtxV9.jpg"
+            },
+            {
+                "id": 565865,
+                "name": "VTV Ganesh",
+                "profile": "https://image.tmdb.org/t/p/w342/5JomvpPx6PrExYcZAbHM1MoHjoZ.jpg"
+            },
+            {
+                "id": 1638503,
+                "name": "Satya",
+                "profile": "https://image.tmdb.org/t/p/w342/fWHqfjiqnORU6R2fqwiJnowujdP.jpg"
+            },
+            {
+                "id": 559738,
+                "name": "Rajeev Kanakala",
+                "profile": "https://image.tmdb.org/t/p/w342/29Czs1esSU744TOe3ddDzCuCa0g.jpg"
+            },
+            {
+                "id": 3002367,
+                "name": "Kalyan Vittapu"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Netflix",
+                "logo": "https://image.tmdb.org/t/p/w342/gkBLKY6aHLKHmlyUlZW21l6hW4X.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798652659181,
+        "updatedAt": 1798652659181
     }
 }
