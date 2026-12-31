@@ -9385,5 +9385,46 @@
         ],
         "createdAt": 1798729744751,
         "updatedAt": 1798729744751
+    },
+    "m_mybp9m7y_00daf3": {
+        "title": "Oru Wayanadan Pranayakadha",
+        "year": 2026,
+        "director": "Ilyas Mudangassery",
+        "genre": [
+            "Romance",
+            "Comedy"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/tF5b0XHnUB9q5CwvsQfYz6jVYx1.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/lLnTJGdZKJF3PJZoAODUoYQdwxE.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-31",
+        "imdbID": "tt15528720",
+        "runtime": 100,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "S-tLz8198Lg",
+        "tmdbId": 1651296,
+        "cast": [
+            {
+                "id": 6070012,
+                "name": "Jesuj Antony"
+            },
+            {
+                "id": 6096343,
+                "name": "Shyjan Sreevalsam"
+            },
+            {
+                "id": 6096350,
+                "name": "Akshaya Suresh"
+            },
+            {
+                "id": 4592228,
+                "name": "Joohi Jayakumar",
+                "profile": "https://image.tmdb.org/t/p/w342/nSE3CgDdFYW6puaFgPefSgHMsR7.jpg"
+            }
+        ],
+        "createdAt": 1798729776574,
+        "updatedAt": 1798729776574
     }
 }
