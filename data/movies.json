@@ -9220,11 +9220,92 @@
         "updatedAt": 1798729221426
     },
     "m_mybp1qd4_6b0d43": {
-        "title": "Amos Alexander",
-        "year": 2026,
+        "title": "Amoz Alexander",
+        "year": 2025,
+        "director": "Ajay Shaji",
+        "genre": [
+            "Crime",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/8YbxFiaad48dPqYdrpjj1RXyuZ1.jpg",
         "myRating": 1.0,
         "watchDate": "2026-12-31",
+        "imdbID": "tt38772072",
+        "runtime": 130,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "9khqPoQX3Fk",
+        "tmdbId": 1574470,
+        "cast": [
+            {
+                "id": 584777,
+                "name": "Jaffer Idukki",
+                "profile": "https://image.tmdb.org/t/p/w342/6kkv7LDD0NIGFTKZyrgGH5KGZpR.jpg"
+            },
+            {
+                "id": 1130154,
+                "name": "Aju Varghese",
+                "profile": "https://image.tmdb.org/t/p/w342/1kP34TpAdUt174VZWCaxHua2sy1.jpg"
+            },
+            {
+                "id": 5783638,
+                "name": "Tara Amala Joseph",
+                "profile": "https://image.tmdb.org/t/p/w342/c1ivtl68DOFbfHd3g7PoLa1jfGo.jpg"
+            },
+            {
+                "id": 3082355,
+                "name": "Asharaf Pilakkal"
+            },
+            {
+                "id": 1088644,
+                "name": "Kalabhavan Shajohn",
+                "profile": "https://image.tmdb.org/t/p/w342/AeiCzOHp0lo426jJGpwJ2CWwISy.jpg"
+            },
+            {
+                "id": 591080,
+                "name": "Sreejith Ravi",
+                "profile": "https://image.tmdb.org/t/p/w342/h1fKS7qVWJ3mhmDs0Z8RHx24iQI.jpg"
+            },
+            {
+                "id": 1162629,
+                "name": "Sunil Sukhada",
+                "profile": "https://image.tmdb.org/t/p/w342/qgamc1v6ROT3zn6bSMs2vS6U7ht.jpg"
+            },
+            {
+                "id": 2977270,
+                "name": "Dayyana Hameed",
+                "profile": "https://image.tmdb.org/t/p/w342/15xHth6M30pgd4gGS6pvMtzcvz2.jpg"
+            },
+            {
+                "id": 1498467,
+                "name": "Nadirshah",
+                "profile": "https://image.tmdb.org/t/p/w342/mxEKthcDExwZx1W4NcFn5PKoJP1.jpg"
+            },
+            {
+                "id": 1678415,
+                "name": "Anjana Appukuttan",
+                "profile": "https://image.tmdb.org/t/p/w342/ufxtwCHmYEy873iwHabXnv9UfAp.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Sun Nxt",
+                "logo": "https://image.tmdb.org/t/p/w342/aOdc0phvarGQPIWe9qTZgKMbuJ1.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            },
+            {
+                "name": " AP International South Cinema Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/wMxQJ3IZOzM9uJi346QR642FLuZ.png",
+                "type": "subscription"
+            }
+        ],
         "createdAt": 1798729408696,
-        "updatedAt": 1798729408696
+        "updatedAt": 1798729435302
     }
 }
