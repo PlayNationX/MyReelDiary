@@ -9289,5 +9289,101 @@
         ],
         "createdAt": 1798729538402,
         "updatedAt": 1798729538402
+    },
+    "m_mybp8xnz_bf5f0f": {
+        "title": "Sukran",
+        "year": 2026,
+        "director": "Ubaini",
+        "genre": [
+            "Comedy",
+            "Thriller"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/7brL5cbKxEaYBAk0KQEyT3r3ZhE.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/b38UJmNlW4ZSWgtIgk7inlFOaup.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-31",
+        "imdbID": "tt34733903",
+        "runtime": 130,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "UsMLvyMynMM",
+        "tmdbId": 1429319,
+        "cast": [
+            {
+                "id": 1569584,
+                "name": "Bibin George",
+                "profile": "https://image.tmdb.org/t/p/w342/3vp5ajPUkIUN95ntqcCSfvwoHcb.jpg"
+            },
+            {
+                "id": 1296632,
+                "name": "Shine Tom Chacko",
+                "profile": "https://image.tmdb.org/t/p/w342/lIfhgkTK8bgM5jS2R91ZvCxKIwj.jpg"
+            },
+            {
+                "id": 1903831,
+                "name": "Chandhunadh",
+                "profile": "https://image.tmdb.org/t/p/w342/aVp12ZChrArtgkVu3PmxXWxYwy5.jpg"
+            },
+            {
+                "id": 3205294,
+                "name": "Aadhya Prasad",
+                "profile": "https://image.tmdb.org/t/p/w342/a6xhjiM2hp9DIJRQASZHhPQPoJx.jpg"
+            },
+            {
+                "id": 591095,
+                "name": "Kottayam Nazeer",
+                "profile": "https://image.tmdb.org/t/p/w342/vN0cHxgDIE5DKUeL2F0nmIhTIoZ.jpg"
+            },
+            {
+                "id": 1627904,
+                "name": "Azees Nedumangad",
+                "profile": "https://image.tmdb.org/t/p/w342/9SUIe6avcaBRAto7ma32Yr5zFow.jpg"
+            },
+            {
+                "id": 3389592,
+                "name": "Thushara Pillai",
+                "profile": "https://image.tmdb.org/t/p/w342/fy6MqcFVDY5dOBoCccGTZlnk4AB.jpg"
+            },
+            {
+                "id": 1873703,
+                "name": "Riyas Narmakala",
+                "profile": "https://image.tmdb.org/t/p/w342/35SrhblGevF6eLrXtnhZSgyF8d1.jpg"
+            },
+            {
+                "id": 1696318,
+                "name": "Maala Parvathi",
+                "profile": "https://image.tmdb.org/t/p/w342/l0iW1LfapmsXcvJaLPuwb68L5Ll.jpg"
+            },
+            {
+                "id": 584625,
+                "name": "Ashokan",
+                "profile": "https://image.tmdb.org/t/p/w342/xtluHzXM8msExrEHUYOEAiYmEqK.jpg"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Amazon Prime Video",
+                "logo": "https://image.tmdb.org/t/p/w342/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Sun Nxt",
+                "logo": "https://image.tmdb.org/t/p/w342/aOdc0phvarGQPIWe9qTZgKMbuJ1.png",
+                "type": "subscription"
+            },
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            },
+            {
+                "name": "Amazon Prime Video with Ads",
+                "logo": "https://image.tmdb.org/t/p/w342/qJ89rOiDeDFVbEwjTZv1QlCh0Ov.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798729744751,
+        "updatedAt": 1798729744751
     }
 }
