@@ -9502,5 +9502,43 @@
         ],
         "createdAt": 1798729800568,
         "updatedAt": 1798729800568
+    },
+    "m_mybpasng_40eeb7": {
+        "title": "Ponnapurathu Yakshi",
+        "year": 2026,
+        "director": "S P Unnikrishnan",
+        "genre": [
+            "Horror"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/2cHXC0IoGYc8ECLxCSCCnXOi7sF.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/uaX6qQjMLQtI262706qCLkj2tfj.jpg",
+        "myRating": 1.0,
+        "watchDate": "2026-12-31",
+        "imdbID": "tt41030131",
+        "runtime": 96,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "tmdbId": 1657783,
+        "cast": [
+            {
+                "id": 974177,
+                "name": "Boban Alummoodan",
+                "profile": "https://image.tmdb.org/t/p/w342/Cj4EVyDQVOgZtcRtqJqtDLMw1Y.jpg"
+            },
+            {
+                "id": 5178388,
+                "name": "Manju Vijeesh"
+            }
+        ],
+        "providers": [
+            {
+                "name": "ManoramaMAX Amazon Channel",
+                "logo": "https://image.tmdb.org/t/p/w342/gIiFXgVu0vdYrntL4YYCDEjSQ3v.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798729831564,
+        "updatedAt": 1798729831564
     }
 }
