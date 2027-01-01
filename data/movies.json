@@ -9632,5 +9632,87 @@
         ],
         "createdAt": 1798795860815,
         "updatedAt": 1798795860815
+    },
+    "m_mydfjcav_692062": {
+        "title": "Chatha Pacha: The Ring of Rowdies",
+        "year": 2026,
+        "director": "Adhvaith Nayar",
+        "genre": [
+            "Action",
+            "Drama",
+            "Comedy"
+        ],
+        "poster": "https://image.tmdb.org/t/p/w342/wYXy20uC7aW7ArJJDRWR5E8dDL1.jpg",
+        "backdrop": "https://image.tmdb.org/t/p/w342/7ocFvtRnNXwrNJLJRWa0kKVPRW0.jpg",
+        "myRating": 6.0,
+        "watchDate": "2027-01-02",
+        "imdbID": "tt36472392",
+        "imdbRating": "6.3",
+        "runtime": 134,
+        "language": "Malayalam",
+        "country": "India",
+        "industry": "Mollywood",
+        "trailerKey": "U1npyTU93q4",
+        "tmdbId": 1439594,
+        "cast": [
+            {
+                "id": 1440952,
+                "name": "Arjun Ashokan",
+                "profile": "https://image.tmdb.org/t/p/w342/3uynYipF0acOdIz1cthnfabOs1r.jpg"
+            },
+            {
+                "id": 1697412,
+                "name": "Roshan Mathew",
+                "profile": "https://image.tmdb.org/t/p/w342/9BzqaEdErGxF1EDELQEXpnRsqQu.jpg"
+            },
+            {
+                "id": 1699986,
+                "name": "Vishak Nair",
+                "profile": "https://image.tmdb.org/t/p/w342/kIowakbpA9jOvG41sVj4knaIXUS.jpg"
+            },
+            {
+                "id": 4719946,
+                "name": "Ishan Shoukath",
+                "profile": "https://image.tmdb.org/t/p/w342/xJicLr2st7kQT7fzPC2xAZnzGUx.jpg"
+            },
+            {
+                "id": 5501943,
+                "name": "Carmen S Mathew",
+                "profile": "https://image.tmdb.org/t/p/w342/nUIyWnMqqOJWVF1HXrTksg1VHsb.jpg"
+            },
+            {
+                "id": 124111,
+                "name": "Mammootty",
+                "profile": "https://image.tmdb.org/t/p/w342/c5ewp9XtDIOwK5QWhwA7TD0GzqO.jpg"
+            },
+            {
+                "id": 111668,
+                "name": "Siddique",
+                "profile": "https://image.tmdb.org/t/p/w342/tMv7QsmYlXAXtP75D3eIxXHpgTv.jpg"
+            },
+            {
+                "id": 1198556,
+                "name": "Raffi",
+                "profile": "https://image.tmdb.org/t/p/w342/iL5F7FpMwgjHsu1eBvtKUpaeXXG.jpg"
+            },
+            {
+                "id": 584763,
+                "name": "Saikumar",
+                "profile": "https://image.tmdb.org/t/p/w342/shnJkiBgcsnr4sozTZib4MXN1ou.jpg"
+            },
+            {
+                "id": 5560033,
+                "name": "Khalid Al Ameri"
+            }
+        ],
+        "providers": [
+            {
+                "name": "Netflix",
+                "logo": "https://image.tmdb.org/t/p/w342/gkBLKY6aHLKHmlyUlZW21l6hW4X.png",
+                "type": "subscription"
+            }
+        ],
+        "createdAt": 1798834366471,
+        "updatedAt": 1798834366471
     }
 }
